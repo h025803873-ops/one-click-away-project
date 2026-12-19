@@ -1,0 +1,28 @@
+<section class="card" [class.success]="result.success" [class.failure]="!result.success">
+  <div class="icon">{{ result.success ? '✓' : '✕' }}</div>
+
+  <h1 class="title">{{ result.success ? 'המתקפה נעצרה' : 'המתקפה הצליחה' }}</h1>
+
+  <p class="subtitle">
+    @if (result.success) {
+      מצאת את מפתח הביטול בזמן.
+    } @else {
+      הזמן נגמר לפני שנמצא מפתח הביטול.
+    }
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <span class="value">{{ result.solveSeconds | countdown }}</span>
+      <span class="label">זמן</span>
+    </div>
+    <div class="stat">
+      <span class="value">{{ result.filesLostPercent | percent }}</span>
+      <span class="label">קבצים שאבדו</span>
+    </div>
+    <div class="stat">
+      <span class="value">{{ result.wrongAttempts }}</span>
+      <span class="label">ניסיונות שגויים</span>
+    </div>
+  </div>
+</section>

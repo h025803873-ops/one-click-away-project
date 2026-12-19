@@ -1,0 +1,21 @@
+<div class="login">
+  <form class="card" [formGroup]="form" (ngSubmit)="submit()">
+    <h1 class="title">כניסת מנהלת</h1>
+    <p class="subtitle">אזור מוגן ליצירת הזמנות</p>
+
+    <label class="field">
+      <span class="label">סיסמה</span>
+      <input type="password" formControlName="password" placeholder="הקלידי סיסמה" autocomplete="off" />
+    </label>
+
+    @if (form.controls.password.touched && form.controls.password.hasError('required')) {
+      <p class="hint">יש להקליד סיסמה.</p>
+    }
+
+    @if (error()) {
+      <p class="error">סיסמה שגויה. נסי שוב.</p>
+    }
+
+    <button type="submit" class="btn">כניסה</button>
+  </form>
+</div>

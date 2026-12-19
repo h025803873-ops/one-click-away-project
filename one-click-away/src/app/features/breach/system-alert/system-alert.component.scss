@@ -1,0 +1,87 @@
+.alert {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 50;
+  width: 340px;
+  max-width: calc(100vw - 48px);
+  border: 1px solid #3a3f4b;
+  border-radius: 10px;
+  background: #1b1e25;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  color: var(--text);
+  overflow: hidden;
+  animation: slide-in 0.3s ease-out;
+}
+
+.alert-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #252935;
+  border-bottom: 1px solid #3a3f4b;
+  font-size: 0.85rem;
+}
+
+.shield {
+  color: var(--recovery);
+}
+
+.app-name {
+  font-weight: 700;
+}
+
+.x {
+  margin-right: auto;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.alert-body {
+  padding: 14px 16px 8px;
+}
+
+.alert-title {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--danger);
+  font-size: 1rem;
+}
+
+.alert-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 14px;
+}
+
+.alert-actions button {
+  padding: 6px 14px;
+  border: 1px solid #3a3f4b;
+  border-radius: 6px;
+  background: #252935;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.alert-actions .primary {
+  border-color: var(--recovery);
+  background: rgba(46, 196, 214, 0.15);
+  color: var(--recovery);
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

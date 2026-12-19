@@ -1,0 +1,47 @@
+<div class="inbox">
+  <header class="inbox-bar">
+    <span class="inbox-title">תיבת הודעות</span>
+    <span class="inbox-user">חשבון סטודנטית</span>
+  </header>
+
+  @if (notFound()) {
+    <div class="message-card not-found">
+      <h1>הקישור אינו תקף</h1>
+      <p>ייתכן שההודעה נמחקה או שהקישור שגוי.</p>
+    </div>
+  }
+
+  @if (invite(); as inv) {
+    <article class="message-card">
+      <h1 class="subject">עדכון לוח מפגשי פרקטיקום – חובה לעיין</h1>
+
+      <div class="meta">
+        <div class="sender">
+          <span class="avatar">{{ inv.coordinatorName.charAt(0) }}</span>
+          <div>
+            <div class="sender-name">{{ inv.coordinatorName }}</div>
+            <div class="sender-to">אל: אני</div>
+          </div>
+        </div>
+        <time class="date">{{ receivedAt | date: 'dd/MM/yyyy HH:mm' }}</time>
+      </div>
+
+      <p class="body">{{ inv.messageText }}</p>
+
+      <button class="attachment" type="button" (click)="openAttachment()">
+        <span class="file-icon">PDF</span>
+        <span class="file-info">
+          <span class="file-name">{{ attachmentName }}</span>
+          <span class="file-size">{{ attachmentSize | fileSize }}</span>
+        </span>
+      </button>
+    </article>
+  }
+
+  @if (game.stage() === 'DOCUMENT') {
+  <app-document-viewer [fileName]="attachmentName" (escalate)="onEscalate()" />
+  }
+  @if (game.stage() === 'ESCALATION') {
+  <app-escalation-stage (done)="onEscalationDone()" />
+}
+</div>

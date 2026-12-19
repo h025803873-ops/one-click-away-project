@@ -1,0 +1,17 @@
+<div class="alert" role="alertdialog">
+  <header class="alert-head">
+    <span class="shield">🛡</span>
+    <span class="app-name">מערכת הגנה</span>
+    <button class="x" type="button" (click)="onClose()">×</button>
+  </header>
+
+  <div class="alert-body">
+    <strong class="alert-title">{{ alert.title }}</strong>
+    <p class="alert-text">{{ alert.text }}</p>
+  </div>
+
+  <footer class="alert-actions">
+    <button class="primary" type="button" (click)="onShowInLog()">הצג ביומן</button>
+    <button type="button" (click)="onClose()">סגור</button>
+  </footer>
+</div>

@@ -1,0 +1,30 @@
+.panel {
+  width: 100%;
+  max-width: 560px;
+  border: 1px solid #5a1520;
+  border-radius: 12px;
+  background: rgba(27, 10, 14, 0.85);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: rgba(200, 16, 46, 0.18);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.counter {
+  font-family: var(--font-mono);
+  direction: ltr;
+}
+.panels {
+  width: 100%;
+  max-width: 1160px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}

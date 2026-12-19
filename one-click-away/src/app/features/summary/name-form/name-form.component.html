@@ -1,0 +1,33 @@
+<section class="name-form">
+  @if (saved) {
+    <p class="saved">✓ התוצאה נשמרה בטבלת השיאים</p>
+  } @else {
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label for="player-name">הכינוי שלך לטבלת השיאים</label>
+      <div class="row">
+        <input
+          id="player-name"
+          type="text"
+          formControlName="name"
+          placeholder="לדוגמה: שומרת_הסף"
+          autocomplete="off"
+        />
+        <button type="submit">שמירה</button>
+      </div>
+
+      @if (nameControl.touched && nameControl.invalid) {
+        <p class="error">
+          @if (nameControl.hasError('required')) {
+            חובה להזין כינוי.
+          } @else if (nameControl.hasError('minlength')) {
+            הכינוי צריך להיות לפחות 2 תווים.
+          } @else if (nameControl.hasError('maxlength')) {
+            הכינוי יכול להיות עד 20 תווים.
+          } @else {
+            מותר להשתמש רק באותיות, מספרים, רווח, מקף וקו תחתון.
+          }
+        </p>
+      }
+    </form>
+  }
+</section>

@@ -1,0 +1,29 @@
+<div class="breach">
+  <div class="timer-box" appLongPress (longPressed)="game.openRecovery()" [class.critical]="timer.isCritical()">
+    <span class="label">מחיקת הדיסק בעוד</span>
+    <span class="time">{{ timer.timeLeft() | countdown }}</span>
+    <span class="label">נמחקו מהדיסק: {{ game.deletedPercent() | percent }}</span>
+  </div>
+
+  <div class="panels">
+    <app-files-panel [files]="game.files()" [deletedCount]="game.deletedCount()" />
+    <app-attacker-terminal #terminal [lines]="game.terminalLines()" [highlightedId]="game.highlightedLineId()" />
+  </div>
+  @if (game.currentAlert(); as alert) {
+  <app-system-alert [alert]="alert" (showInLog)="terminal.scrollToHighlighted()" (closed)="game.dismissAlert()" />
+  }
+    @if (game.showRecovery()) {
+    <app-recovery-dialog
+      [wrongAttempts]="game.wrongAttempts()"
+      [solved]="game.stage() === 'SOLVED'"
+      (codeSubmitted)="onCodeSubmitted($event)"
+      (cancelled)="game.closeRecovery()"
+    />
+  }
+    @if (game.stage() === 'FAILED') {
+    <div class="game-over">
+      <h2>הזמן נגמר</h2>
+      <p>כל הקבצים נמחקו.</p>
+    </div>
+  }
+</div>

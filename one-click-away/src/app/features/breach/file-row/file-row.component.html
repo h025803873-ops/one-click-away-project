@@ -1,0 +1,14 @@
+<div class="row" [ngClass]="[file.status, 'type-' + file.type]">
+    <span class="path">{{ file.path }}</span>
+    <span class="size">{{ file.sizeBytes | fileSize }}</span>
+    <span class="status">
+        @if (file.status === 'deleted') {
+        נמחק
+        } @else if (file.status === 'encrypted') {
+        מוצפן
+        } @else {
+        בתור
+        }
+    </span>
+
+</div>

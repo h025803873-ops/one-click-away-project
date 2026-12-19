@@ -1,0 +1,17 @@
+<div class="escalation">
+  <div class="warning-icon">⚠</div>
+  <h1 class="title">המתקפה החלה</h1>
+
+  <div class="encrypt">
+    <span class="encrypt-label">מצפין את הקבצים שלך… {{ encryptPercent() }}%</span>
+    <div class="bar">
+      <div class="bar-fill" [style.width.%]="encryptPercent()"></div>
+    </div>
+  </div>
+
+  <ul class="steps">
+    <li>משבית תוכנת אבטחה…</li>
+    <li>נועל גישה למערכת…</li>
+    <li>מוחק עותקי גיבוי…</li>
+  </ul>
+</div>

@@ -1,0 +1,11 @@
+<div class="dashboard">
+  <header class="topbar">
+    <h1 class="title">אזור ניהול</h1>
+    <button class="logout" (click)="logout()">יציאה</button>
+  </header>
+
+  <main class="content">
+    <app-invite-form (created)="onCreated($event)" />
+    <app-invite-list [invites]="invites()" />
+  </main>
+</div>

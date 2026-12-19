@@ -1,0 +1,27 @@
+<section class="terminal" dir="ltr" (mouseenter)="pause()" (mouseleave)="resume()">
+  <header class="terminal-head">
+    <span class="dot red"></span>
+    <span class="dot yellow"></span>
+    <span class="dot green"></span>
+    <span class="title">attacker&#64;remote: ~/ransom_core</span>
+    @if (paused()) {
+      <span class="paused">— paused —</span>
+    }
+  </header>
+
+  <div class="terminal-body">
+    <div class="lines">
+      @for (line of visibleLines; track line.id) {
+        <div
+          class="line"
+          [class.warn]="line.kind === 'warn'"
+          [class.highlighted]="line.id === highlightedId"
+        >
+          <span class="time">[{{ line.time }}]</span>
+          <span class="text">{{ line.text }}</span>
+        </div>
+      }
+      <span class="cursor">_</span>
+    </div>
+  </div>
+</section>

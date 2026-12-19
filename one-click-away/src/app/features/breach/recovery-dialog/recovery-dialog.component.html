@@ -1,0 +1,39 @@
+<div class="backdrop">
+  <div class="dialog" [class.shake]="shaking()" [class.solved]="solved">
+    <h2 class="title">מסוף שחזור חירום</h2>
+
+    <p class="message">
+      @if (solved) {
+        קוד אומת. עוצר את המחיקה...
+      } @else if (wrongAttempts > 0) {
+        קוד שגוי. 5 שניות ירדו מהזמן.
+      } @else {
+        הזינו קוד שחזור בן 4 ספרות.
+      }
+    </p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="digits" formArrayName="digits" dir="ltr">
+        @for (control of digits.controls; track $index) {
+          <input
+            class="digit"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            autocomplete="off"
+            [formControlName]="$index"
+            (input)="onDigitInput($index)"
+            (keydown.backspace)="onBackspace($index)"
+          />
+        }
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="submit" [disabled]="form.invalid || solved">
+          אישור
+        </button>
+        <button type="button" (click)="cancel()" [disabled]="solved">ביטול</button>
+      </div>
+    </form>
+  </div>
+</div>

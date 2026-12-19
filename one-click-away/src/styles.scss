@@ -1,0 +1,24 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-dark: #0d0f14;
+  --danger: #ff3b4e;
+  --danger-deep: #c8102e;
+  --recovery: #2ec4d6;
+  --text: #e6e9ef;
+  --muted: #8a93a3;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-dark);
+  font-family: 'Heebo', system-ui, sans-serif;
+}

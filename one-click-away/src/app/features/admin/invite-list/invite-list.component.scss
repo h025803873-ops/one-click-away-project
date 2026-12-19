@@ -1,0 +1,80 @@
+.invite-list {
+  background: #1b2130;
+  border: 1px solid #2a3344;
+  border-radius: 12px;
+  padding: 22px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.heading {
+  margin: 0 0 14px;
+  color: #e8eaed;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.empty {
+  margin: 0;
+  color: #9aa4b2;
+  font-size: 14px;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #0f1420;
+  border: 1px solid #2a3344;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.name {
+  color: #e8eaed;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.link {
+  color: #8aa0c6;
+  font-size: 13px;
+  font-family: 'Courier New', monospace;
+  direction: ltr;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 7px;
+  background: #4c7dff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #3b6ae0;
+}

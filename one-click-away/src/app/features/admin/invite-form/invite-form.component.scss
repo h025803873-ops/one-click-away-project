@@ -1,0 +1,64 @@
+.invite-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #1b2130;
+  border: 1px solid #2a3344;
+  border-radius: 12px;
+  padding: 22px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.heading {
+  margin: 0;
+  color: #e8eaed;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  color: #c7ced8;
+  font-size: 14px;
+}
+
+.field input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #2a3344;
+  background: #0f1420;
+  color: #e8eaed;
+  font-size: 15px;
+  outline: none;
+}
+
+.field input:focus {
+  border-color: #4c7dff;
+}
+
+.hint {
+  color: #f0b429;
+  font-size: 13px;
+}
+
+.btn {
+  margin-top: 4px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background: #4c7dff;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

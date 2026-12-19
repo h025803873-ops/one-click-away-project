@@ -1,0 +1,10 @@
+<section class="panel">
+  <header class="panel-head">
+    <span class="title">קבצים שנמחקים עכשיו</span>
+    <span class="counter">{{ deletedCount }} / {{ files.length }}</span>
+  </header>
+
+  @for (file of files; track file.id) {
+    <app-file-row [file]="file" />
+  }
+</section>

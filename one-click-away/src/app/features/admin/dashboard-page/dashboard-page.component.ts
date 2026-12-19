@@ -1,0 +1,24 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../../../core/services/auth.service';
+import { InviteFormComponent } from '../invite-form/invite-form.component';
+import { InviteListComponent } from '../invite-list/invite-list.component';
+import { CreatedInvite } from '../../../core/models/invite.model';
+@Component({
+  selector: 'app-dashboard-page',
+  imports: [InviteFormComponent, InviteListComponent],
+  templateUrl: './dashboard-page.component.html',
+  styleUrl: './dashboard-page.component.scss'
+})
+export class DashboardPageComponent {
+  private auth = inject(AuthService);
+  private router = inject(Router);
+  readonly invites = signal<CreatedInvite[]>([]);
+  onCreated(invite: CreatedInvite): void {
+    this.invites.update((list) => [invite, ...list]);
+  }
+  logout(): void {
+    this.auth.logout();
+    this.router.navigate(['/admin/login']);
+  }
+}

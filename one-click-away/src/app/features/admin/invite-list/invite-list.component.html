@@ -1,0 +1,21 @@
+<div class="invite-list">
+  <h2 class="heading">הזמנות שנוצרו</h2>
+
+  @if (invites.length === 0) {
+    <p class="empty">עוד לא נוצרו הזמנות.</p>
+  } @else {
+    <ul class="list">
+      @for (invite of invites; track invite.id) {
+        <li class="item">
+          <div class="info">
+            <span class="name">{{ invite.recipientLabel }}</span>
+            <span class="link">{{ linkFor(invite.id) }}</span>
+          </div>
+          <button class="copy-btn" (click)="copy(invite.id)">
+            {{ copiedId() === invite.id ? 'הועתק!' : 'העתק' }}
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</div>

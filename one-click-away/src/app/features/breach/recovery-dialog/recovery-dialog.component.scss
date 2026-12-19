@@ -1,0 +1,116 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 3, 4, 0.75);
+  backdrop-filter: blur(3px);
+}
+
+.dialog {
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  text-align: center;
+  border: 1px solid var(--recovery);
+  border-radius: 14px;
+  background: #0f1418;
+  box-shadow: 0 0 50px rgba(46, 196, 214, 0.35);
+  color: var(--text);
+}
+
+.title {
+  margin: 0 0 8px;
+  color: var(--recovery);
+  font-size: 1.3rem;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 0 0 18px;
+  font-size: 0.95rem;
+}
+
+.digits {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.digit {
+  width: 56px;
+  height: 64px;
+  border: 1px solid #2b3a42;
+  border-radius: 10px;
+  background: #081014;
+  color: var(--recovery);
+  font-family: var(--font-mono);
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.digit:focus {
+  border-color: var(--recovery);
+  box-shadow: 0 0 12px rgba(46, 196, 214, 0.5);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.actions button {
+  padding: 8px 22px;
+  border: 1px solid #2b3a42;
+  border-radius: 8px;
+  background: #151c21;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.actions .primary {
+  border-color: var(--recovery);
+  background: rgba(46, 196, 214, 0.18);
+  color: var(--recovery);
+}
+
+.actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.shake {
+  animation: shake 0.4s;
+  border-color: var(--danger);
+}
+
+.solved {
+  border-color: #3ddc84;
+  box-shadow: 0 0 50px rgba(61, 220, 132, 0.45);
+
+  .title,
+  .digit {
+    color: #3ddc84;
+  }
+
+  .digit {
+    border-color: #3ddc84;
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}

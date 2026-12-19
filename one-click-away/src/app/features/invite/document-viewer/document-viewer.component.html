@@ -1,0 +1,54 @@
+<div class="viewer">
+  <header class="toolbar">
+    <span class="file">
+      <span class="pdf-badge">PDF</span>
+      {{ fileName }}
+    </span>
+    <span class="page-indicator">עמוד 1 מתוך 1</span>
+  </header>
+
+  <main class="page-area">
+    <article class="sheet" [appGlitch]="glitching()">
+      <h1 class="doc-title">לוח מפגשי פרקטיקום – עדכון</h1>
+      <p class="doc-meta">עודכן לאחרונה: {{ modifiedAt | date:'dd/MM/yyyy HH:mm' }}</p>
+
+      <p class="doc-text">שלום לכולן,
+לאור שינויים במועדים, מצורף לוח המפגשים המעודכן. נא לעיין בטבלה ולוודא התאמה ללוח הזמנים האישי.</p>
+
+      <table class="schedule">
+        <thead>
+          <tr>
+            <th>מפגש</th>
+            <th>תאריך</th>
+            <th>שעה</th>
+            <th>נושא</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>12/01</td>
+            <td>17:00</td>
+            <td>מפגש פתיחה</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>19/01</td>
+            <td>17:00</td>
+            <td>סדנה מעשית</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>26/01</td>
+            <td>17:00</td>
+            <td>הצגת פרויקטים</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="doc-text">במקרה של שאלות, ניתן לפנות דרך ערוצי התקשורת הרגילים.</p>
+
+      <p class="doc-sign">בברכה,<br />צוות התיאום</p>
+    </article>
+  </main>
+</div>

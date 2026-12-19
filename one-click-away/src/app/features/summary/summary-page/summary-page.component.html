@@ -1,0 +1,27 @@
+<div class="summary">
+  <app-result-card [result]="game.result()" />
+
+    <app-name-form [saved]="savedScoreId() !== null" (nameSaved)="onNameSaved($event)" />
+  <app-leaderboard [scores]="scores()" [highlightId]="savedScoreId()" />
+  
+  <section class="lessons">
+    <h2>מה היו סימני האזהרה?</h2>
+    <ul>
+      <li>
+        <strong>לחץ זמן מלאכותי.</strong>
+        "חובה לעיין עוד היום" נועד לגרום ללחוץ בלי לחשוב.
+      </li>
+      <li>
+        <strong>קובץ מצורף שלא ביקשת.</strong>
+        לפני שפותחים, כדאי לוודא עם השולחת בדרך אחרת.
+      </li>
+      <li>
+        <strong>קישור שהגיע בצ'אט.</strong>
+        הודעה רשמית לא מגיעה בדרך כלל דרך קישור שנשלח בהודעה פרטית.
+      </li>
+    </ul>
+    <p class="disclaimer">זו הייתה סימולציה. שום דבר אמיתי לא נפגע.</p>
+  </section>
+
+  <button class="again" type="button" (click)="playAgain()">נסו שוב</button>
+</div>

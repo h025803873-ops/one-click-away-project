@@ -1,0 +1,55 @@
+.leaderboard {
+  padding: 20px 24px;
+  border: 1px solid #2a2f3a;
+  border-radius: 16px;
+  background: #11151b;
+  color: var(--text);
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+th {
+  padding: 8px 6px;
+  border-bottom: 1px solid #2a2f3a;
+  font-weight: 600;
+  text-align: right;
+  color: var(--muted);
+}
+
+td {
+  padding: 10px 6px;
+  border-bottom: 1px solid #1c2129;
+}
+
+.mono {
+  direction: ltr;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.win {
+  color: #3ddc84;
+}
+
+.loss {
+  color: var(--danger);
+}
+
+.me td {
+  background: rgba(46, 196, 214, 0.12);
+  font-weight: 700;
+}
+
+.empty {
+  text-align: center;
+  color: var(--muted);
+}

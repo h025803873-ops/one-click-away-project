@@ -1,0 +1,31 @@
+<section class="leaderboard">
+  <h2>טבלת השיאים</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>כינוי</th>
+        <th>תוצאה</th>
+        <th>זמן</th>
+        <th>קבצים שאבדו</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (score of scores; track score.id) {
+        <tr [class.me]="score.id === highlightId">
+          <td>{{ $index + 1 }}</td>
+          <td>{{ score.playerName }}</td>
+          <td [class.win]="score.success" [class.loss]="!score.success">
+            {{ score.success ? '✓' : '✕' }}
+          </td>
+          <td class="mono">{{ score.solveSeconds | countdown }}</td>
+          <td class="mono">{{ score.filesLostPercent | percent }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="empty">עוד אין שיאים.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>
