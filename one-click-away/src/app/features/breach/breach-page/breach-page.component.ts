@@ -8,6 +8,7 @@ import { SystemAlertComponent } from '../system-alert/system-alert.component';
 import { RecoveryDialogComponent } from '../recovery-dialog/recovery-dialog.component';
 import { Router } from '@angular/router';
 import { CountdownBoxComponent } from '../countdown-box/countdown-box.component';
+import { SoundService } from '../../../core/services/sound.service';
 
 @Component({
   selector: 'app-breach-page',
@@ -19,6 +20,7 @@ export class BreachPageComponent implements OnInit, OnDestroy {
   @Input() sessionId = '';
   game = inject(GameStateService);
   timer = inject(CountdownService);
+  private sound = inject(SoundService);
 
   private router = inject(Router);
   private finishTimeoutId?: ReturnType<typeof setTimeout>;
@@ -26,9 +28,14 @@ export class BreachPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.game.loadMockSession();
+    this.sound.play('alarm');
     this.timer.start(this.game.durationSeconds(), (timeLeft) => {
       this.game.tick(timeLeft);
+      if (this.timer.isCritical()) {
+        this.sound.play('tick');
+      }
       if (this.game.stage() === 'FAILED') {
+        this.sound.play('fail');
         this.goToSummary();
       }
     });
@@ -36,22 +43,26 @@ export class BreachPageComponent implements OnInit, OnDestroy {
 
 
   ngOnDestroy(): void {
+    this.sound.stopAll();
     this.timer.stop();
     clearTimeout(this.finishTimeoutId);
 
   }
   onCodeSubmitted(code: string): void {
-    this.game.submitCode(code).subscribe((ok) => {
-      if (ok){
-        this.timer.stop();
-      this.goToSummary();}
-      else
-        this.timer.penalty(5);
-    });
-  }
-    private goToSummary(): void {
+  this.game.submitCode(code).subscribe((ok) => {
+    if (ok) {
+      this.timer.stop();
+      this.sound.play('success');
+      this.goToSummary();
+    } else {
+      this.timer.penalty(5);
+      this.sound.play('wrong');
+    }
+  });
+}
+  private goToSummary(): void {
     if (this.finishTimeoutId) return;
-        this.finishTimeoutId = setTimeout(() => {
+    this.finishTimeoutId = setTimeout(() => {
       this.router.navigate(['/summary', this.sessionId]);
     }, 2500);
   }

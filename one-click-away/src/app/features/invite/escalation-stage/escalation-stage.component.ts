@@ -1,9 +1,10 @@
-import { Component, EventEmitter, OnDestroy, OnInit, Output, computed, signal } from '@angular/core';
+import { Component, EventEmitter, OnDestroy, OnInit, Output, computed, inject, signal } from '@angular/core';
 import { FakeFile } from '../../../core/models/fake-file.model';
 import { LeakedCredential } from '../../../core/models/leaked-credential.model';
 import { MOCK_CREDENTIALS, MOCK_FILES } from '../../../core/services/game-state.service';
 import { PasswordsPanelComponent } from '../passwords-panel/passwords-panel.component';
 import { EncryptPanelComponent } from '../encrypt-panel/encrypt-panel.component';
+import { SoundService } from '../../../core/services/sound.service';
 
 const DURATION_MS = 8000; // משך שלב ההסלמה
 const TICK_MS = 100; // כל כמה זמן מתעדכן המסך
@@ -17,6 +18,7 @@ const TICK_MS = 100; // כל כמה זמן מתעדכן המסך
 })
 export class EscalationStageComponent implements OnInit, OnDestroy {
   @Output() done = new EventEmitter<void>();
+  private sound = inject(SoundService);
 
   // כמה זמן עבר מתחילת ההסלמה. כל השאר מחושב ממנו.
   readonly elapsedMs = signal(0);
@@ -48,6 +50,7 @@ export class EscalationStageComponent implements OnInit, OnDestroy {
   private intervalId: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
+    this.sound.play('alarm');
     this.intervalId = setInterval(() => {
       this.elapsedMs.update((ms) => ms + TICK_MS);
       if (this.elapsedMs() >= DURATION_MS) {
