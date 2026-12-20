@@ -30,7 +30,7 @@ export class InvitePageComponent implements OnInit {
   readonly attachmentSize = 284000;
   ngOnInit(): void {
     this.game.setStage('INVITE');
-    this.sound.music('inbox', 0.5);
+    this.sound.stopAll();
     this.invites.getPublic(this.id).subscribe((invite) => {
       if (invite) {
         this.invite.set(invite);
