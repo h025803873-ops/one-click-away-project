@@ -9,15 +9,17 @@ import { DocumentViewerComponent } from '../document-viewer/document-viewer.comp
 import { Router } from '@angular/router';
 import { EscalationStageComponent } from '../escalation-stage/escalation-stage.component';
 import { SoundService } from '../../../core/services/sound.service';
+import { Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-invite-page',
-  imports: [DatePipe, FileSizePipe, DocumentViewerComponent, EscalationStageComponent],
+  imports: [FileSizePipe, DocumentViewerComponent, EscalationStageComponent],
   templateUrl: './invite-page.component.html',
   styleUrl: './invite-page.component.scss'
 })
 export class InvitePageComponent implements OnInit {
   @Input() id = '';
   game = inject(GameStateService);
+  private title = inject(Title);
   private invites = inject(InvitesService);
   private fullscreen = inject(FullscreenService);
   private router = inject(Router);
@@ -25,12 +27,15 @@ export class InvitePageComponent implements OnInit {
   invite = signal<Invite | null>(null);
 
   notFound = signal(false);
-  readonly receivedAt = new Date();
-  readonly attachmentName = 'לוח_מפגשים_פרקטיקום.pdf';
+  // שם הקובץ מחולק לשניים, כדי שהסיומת .pdf תוצג נכון ליד שם בעברית
+  readonly attachmentBase = 'לוח_מפגשים_פרקטיקום';
+  readonly attachmentExt = '.pdf';
+  readonly attachmentName = this.attachmentBase + this.attachmentExt;
   readonly attachmentSize = 284000;
   ngOnInit(): void {
     this.game.setStage('INVITE');
     this.sound.stopAll();
+    this.title.setTitle(this.attachmentName); // בלשונית יופיע שם הקובץ
     this.invites.getPublic(this.id).subscribe((invite) => {
       if (invite) {
         this.invite.set(invite);

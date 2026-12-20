@@ -5,136 +5,135 @@
   color: #1f2937;
 }
 
-.inbox-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 24px;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e7eb;
-  font-size: 0.95rem;
-}
-
-.inbox-title {
-  font-weight: 700;
-  color: #1d4ed8;
-}
-
-.inbox-user {
-  color: #6b7280;
-}
-
-.message-card {
-  max-width: 760px;
-  margin: 32px auto;
-  padding: 28px 32px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-.subject {
-  margin: 0 0 20px;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.sender {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.avatar {
+.page {
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #1d4ed8;
-  color: #ffffff;
-  font-weight: 700;
+  padding: 24px;
 }
 
-.sender-name {
-  font-weight: 700;
-}
-
-.sender-to {
-  font-size: 0.85rem;
-  color: #6b7280;
-}
-
-.date {
-  font-size: 0.85rem;
-  color: #6b7280;
-  direction: ltr;
-}
-
-.body {
-  margin: 0 0 28px;
-  line-height: 1.8;
-  white-space: pre-line;
-}
-
-.attachment {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
-  background: #fafafa;
-  font-family: inherit;
-  text-align: right;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-
-.attachment:hover {
-  background: #eef2ff;
-  border-color: #c7d2fe;
-}
-
-.file-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 48px;
-  border-radius: 6px;
-  background: #dc2626;
-  color: #ffffff;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.file-info {
+/* הקובץ – כפתור גדול באמצע המסך */
+.file {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 36px 48px 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: appear 0.5s ease-out both;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+  }
+
+  &:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 4px;
+  }
+}
+
+/* דף נייר עם פינה מקופלת */
+.paper {
+  position: relative;
+  width: 120px;
+  height: 150px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #e2e5ea;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
+}
+
+.fold {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28%;
+  height: 22%;
+  background: linear-gradient(225deg, #f3f4f6 50%, #dfe3e8 50%);
+}
+
+.lines {
+  position: absolute;
+  top: 42px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  i {
+    display: block;
+    height: 6px;
+    border-radius: 3px;
+    background: #e5e7eb;
+  }
+
+  i:nth-child(2) { width: 80%; }
+  i:nth-child(4) { width: 60%; }
+}
+
+.badge {
+  position: absolute;
+  left: -6px;
+  bottom: 18px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
 .file-name {
-  font-weight: 600;
-  color: #1f2937;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
 }
 
 .file-size {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: #6b7280;
+}
+
+.open {
+  margin-top: 12px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .not-found {
   text-align: center;
+
+  h1 {
+    margin: 0 0 8px;
+  }
+
+  p {
+    margin: 0;
+    color: #6b7280;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file { animation: none; transition: none; }
 }
