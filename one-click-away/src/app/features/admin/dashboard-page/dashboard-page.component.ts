@@ -1,18 +1,20 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../core/services/auth.service';
 import { InviteFormComponent } from '../invite-form/invite-form.component';
 import { InviteListComponent } from '../invite-list/invite-list.component';
 import { CreatedInvite } from '../../../core/models/invite.model';
+import { SoundService } from '../../../core/services/sound.service';
 @Component({
   selector: 'app-dashboard-page',
   imports: [InviteFormComponent, InviteListComponent],
   templateUrl: './dashboard-page.component.html',
   styleUrl: './dashboard-page.component.scss'
 })
-export class DashboardPageComponent {
+export class DashboardPageComponent implements OnInit {
   private auth = inject(AuthService);
   private router = inject(Router);
+  private sound = inject(SoundService);
   readonly invites = signal<CreatedInvite[]>([]);
   onCreated(invite: CreatedInvite): void {
     this.invites.update((list) => [invite, ...list]);
@@ -20,5 +22,8 @@ export class DashboardPageComponent {
   logout(): void {
     this.auth.logout();
     this.router.navigate(['/admin/login']);
+  }
+  ngOnInit(): void {
+    this.sound.music('control', 0.45);
   }
 }

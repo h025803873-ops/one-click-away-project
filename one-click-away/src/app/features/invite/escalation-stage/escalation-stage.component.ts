@@ -51,6 +51,7 @@ export class EscalationStageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.sound.play('alarm');
+    this.sound.music('tension', 0.8);
     this.intervalId = setInterval(() => {
       this.elapsedMs.update((ms) => ms + TICK_MS);
       if (this.elapsedMs() >= DURATION_MS) {

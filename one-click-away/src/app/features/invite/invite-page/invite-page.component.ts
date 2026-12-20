@@ -8,6 +8,7 @@ import { FileSizePipe } from '../../../shared/pipes/file-size.pipe';
 import { DocumentViewerComponent } from '../document-viewer/document-viewer.component';
 import { Router } from '@angular/router';
 import { EscalationStageComponent } from '../escalation-stage/escalation-stage.component';
+import { SoundService } from '../../../core/services/sound.service';
 @Component({
   selector: 'app-invite-page',
   imports: [DatePipe, FileSizePipe, DocumentViewerComponent, EscalationStageComponent],
@@ -20,6 +21,7 @@ export class InvitePageComponent implements OnInit {
   private invites = inject(InvitesService);
   private fullscreen = inject(FullscreenService);
   private router = inject(Router);
+  private sound = inject(SoundService);
   invite = signal<Invite | null>(null);
 
   notFound = signal(false);
@@ -28,6 +30,7 @@ export class InvitePageComponent implements OnInit {
   readonly attachmentSize = 284000;
   ngOnInit(): void {
     this.game.setStage('INVITE');
+    this.sound.music('inbox', 0.5);
     this.invites.getPublic(this.id).subscribe((invite) => {
       if (invite) {
         this.invite.set(invite);
