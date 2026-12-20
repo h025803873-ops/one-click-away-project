@@ -1,0 +1,107 @@
+/* כרטיס באותו סגנון של טבלת השיאים */
+.name-form {
+  padding: 20px 24px;
+  border: 1px solid #2a2f3a;
+  border-radius: 16px;
+  background: #11151b;
+  color: var(--text);
+}
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #2a2f3a;
+  border-radius: 10px;
+  background: #0b0e13;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder {
+    color: #5b6472;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--recovery);
+    box-shadow: 0 0 0 3px rgba(46, 196, 214, 0.2);
+  }
+}
+
+/* כשהשדה לא תקין ונגעו בו – מסגרת אדומה */
+input.ng-invalid.ng-touched {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(255, 59, 78, 0.15);
+}
+
+button {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 10px;
+  background: var(--recovery);
+  color: #06232a;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+
+  &:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 18px rgba(46, 196, 214, 0.45);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.error {
+  margin: 8px 0 0;
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+/* אחרי שמירה */
+.saved {
+  margin: 0;
+  padding: 4px 0;
+  color: #3ecf8e;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  animation: pop 0.4s ease-out;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+}
+
+@media (max-width: 500px) {
+  .row {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saved { animation: none; }
+}
