@@ -29,7 +29,7 @@ export class BreachPageComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.game.loadMockSession();
     this.sound.play('alarm');
-    this.sound.playLoop('tension', 0.8);
+    this.sound.music('tension', 0.8);
     this.timer.start(this.game.durationSeconds(), (timeLeft) => {
       this.game.tick(timeLeft);
       if (this.timer.isCritical()) {
