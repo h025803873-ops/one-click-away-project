@@ -109,6 +109,7 @@
              glitch-glow 0.5s ease-in-out infinite;
 }
 
+
 @keyframes glitch-shake {
   0%   { transform: translate(0, 0); }
   25%  { transform: translate(-2px, 1px); }
@@ -120,4 +121,10 @@
 @keyframes glitch-glow {
   0%, 100% { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
   50%      { box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.6), 0 2px 12px rgba(0, 0, 0, 0.4); }
+}
+.doc-note {
+  padding: 10px 14px;
+  border-right: 3px solid #d93025;
+  background: #fdf3f2;
+  font-weight: 600;
 }
