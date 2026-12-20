@@ -28,24 +28,25 @@ export class InvitePageComponent implements OnInit {
   readonly attachmentSize = 284000;
   ngOnInit(): void {
     this.game.setStage('INVITE');
-        this.invites.getPublic(this.id).subscribe((invite) => {
+    this.invites.getPublic(this.id).subscribe((invite) => {
       if (invite) {
         this.invite.set(invite);
+        this.game.setDuration(invite.durationSeconds);
       } else {
         this.notFound.set(true);
       }
     });
   }
-    openAttachment(): void {
+  openAttachment(): void {
     this.fullscreen.enter();
     this.game.setStage('DOCUMENT');
   }
   onEscalate(): void {
-  this.game.setStage('ESCALATION');
-}
-onEscalationDone(): void {
-  this.router.navigate(['/breach', this.id]);
-}
+    this.game.setStage('ESCALATION');
+  }
+  onEscalationDone(): void {
+    this.router.navigate(['/breach', this.id]);
+  }
 }
 
 

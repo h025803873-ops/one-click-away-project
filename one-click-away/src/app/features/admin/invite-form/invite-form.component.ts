@@ -17,7 +17,7 @@ export class InviteFormComponent {
   readonly saving = signal(false);
   readonly form = new FormGroup({
     recipientLabel: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
-    durationSeconds: new FormControl(59, { nonNullable: true, validators: [Validators.required, Validators.min(10), Validators.max(300)] }),
+    durationSeconds: new FormControl(60, { nonNullable: true, validators: [Validators.required, Validators.min(60), Validators.max(180)] }),
   });
   submit(): void {
     if (this.form.invalid) {
@@ -26,13 +26,13 @@ export class InviteFormComponent {
     }
     this.saving.set(true);
     const { recipientLabel, durationSeconds } = this.form.getRawValue();
-        this.invites.createInvite(recipientLabel, durationSeconds).subscribe({
-                next: (invite) => {
+    this.invites.createInvite(recipientLabel, durationSeconds).subscribe({
+      next: (invite) => {
         this.created.emit(invite);
-        this.form.reset({ recipientLabel: '', durationSeconds: 59 });
+        this.form.reset({ recipientLabel: '', durationSeconds: 60 });
         this.saving.set(false);
       },
-            error: () => this.saving.set(false),
+      error: () => this.saving.set(false),
     });
   }
 }

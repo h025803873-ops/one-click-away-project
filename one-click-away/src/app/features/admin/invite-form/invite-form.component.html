@@ -5,15 +5,15 @@
     <span class="label">שם הנמענת</span>
     <input type="text" formControlName="recipientLabel" placeholder="לדוגמה: חברה 2" />
     @if (form.controls.recipientLabel.touched && form.controls.recipientLabel.hasError('required')) {
-      <span class="hint">יש להזין שם.</span>
+    <span class="hint">יש להזין שם.</span>
     }
   </label>
 
   <label class="field">
     <span class="label">משך המשחק (שניות)</span>
-    <input type="number" formControlName="durationSeconds" min="10" max="300" />
+    <input type="number" formControlName="durationSeconds" min="60" max="180" />
     @if (form.controls.durationSeconds.touched && form.controls.durationSeconds.invalid) {
-      <span class="hint">יש להזין מספר בין 10 ל-300.</span>
+    <span class="hint">יש להזין מספר בין 60 ל-180.</span>
     }
   </label>
 

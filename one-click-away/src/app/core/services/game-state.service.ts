@@ -115,10 +115,12 @@ export class GameStateService {
     filesLostPercent: this.deletedPercent(),
     wrongAttempts: this.wrongAttempts(),
   }));
+  setDuration(seconds: number): void {
+    this.durationSeconds.set(seconds);
+  }
   loadMockSession(): void {
     this.stage.set('LOCKED');
-    this.durationSeconds.set(59);
-    this.elapsedSeconds.set(0);
+this.durationSeconds.set(this.durationSeconds() || 59);    this.elapsedSeconds.set(0);
     this.files.set(MOCK_FILES.map((f) => ({ ...f })));
     this.wrongAttempts.set(0);
     this.recoveryUnlocked.set(true);
