@@ -12,8 +12,12 @@ const CORRECT_CODE = '0257';
 
 const MONGO_URI = process.env.MONGO_URI;
 // ===== מנהלת =====
-const ADMIN_PASSWORD = 'admin123'; // סיסמת המנהלת (אפשר לשנות)
-const ADMIN_TOKEN = 'secret-admin-token';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
+
+if (!ADMIN_PASSWORD || !ADMIN_TOKEN) {
+  console.warn('⚠️ ADMIN_PASSWORD או ADMIN_TOKEN חסרים במשתני הסביבה');
+}
 
 // מודל הזמנה ב-Mongo
 const inviteSchema = new mongoose.Schema({
