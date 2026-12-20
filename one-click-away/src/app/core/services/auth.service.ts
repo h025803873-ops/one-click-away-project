@@ -1,13 +1,14 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private http = inject(HttpClient);
-  private readonly api = 'http://localhost:3000/api';
+  private readonly api = environment.apiUrl;
   readonly token = signal<string | null>(localStorage.getItem('admin_token'));
   readonly isLoggedIn = computed(() => this.token() !== null);
   login(password: string): Observable<{ token: string }> {

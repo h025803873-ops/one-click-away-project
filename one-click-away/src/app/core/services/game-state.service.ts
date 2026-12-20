@@ -6,6 +6,7 @@ import { SystemAlert } from '../models/system-alert.model';
 import { TerminalLine } from '../models/terminal-line.model';
 import { Observable, map, tap } from 'rxjs';
 import { GameResult } from '../models/game-result.model';
+import { environment } from '../../../environments/environment';
 const MOCK_FILES: FakeFile[] = [
   { id: 'f1', path: 'מסמכים/סיכום_שיעור.docx', type: 'doc', sizeBytes: 245000, status: 'ok' },
   { id: 'f2', path: 'מסמכים/מערכת_שעות.xlsx', type: 'sheet', sizeBytes: 88000, status: 'ok' },
@@ -76,7 +77,7 @@ export const MOCK_CODE = '0257';
 })
 export class GameStateService {
   private http = inject(HttpClient);
-  private readonly api = 'http://localhost:3000/api';
+  private readonly api = environment.apiUrl;
   readonly stage = signal<GameStage>('INVITE');
   readonly durationSeconds = signal(0);
   readonly elapsedSeconds = signal(0);

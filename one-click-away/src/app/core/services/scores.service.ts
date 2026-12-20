@@ -3,11 +3,12 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Score } from '../models/score.model';
 import { GameResult } from '../models/game-result.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ScoresService {
   private http = inject(HttpClient);
-  private readonly api = 'http://localhost:3000/api';
+  private readonly api = environment.apiUrl;
 
   getTop(limit = 10): Observable<Score[]> {
     return this.http.get<Score[]>(`${this.api}/scores`);
