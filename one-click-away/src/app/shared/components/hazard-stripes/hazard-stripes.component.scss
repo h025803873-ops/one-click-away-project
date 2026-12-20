@@ -1,0 +1,38 @@
+:host {
+  display: block;
+}
+
+.stripes {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--danger-deep) 0 18px,
+    #0a0a0a 18px 36px
+  );
+  background-size: 51px 51px;
+  animation: move 1.2s linear infinite;
+  box-shadow: 0 0 24px rgba(232, 16, 44, 0.45);
+}
+
+.label {
+  padding: 3px 14px;
+  border: 1px solid var(--danger);
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+@keyframes move {
+  to { background-position: 51px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripes { animation: none; }
+}

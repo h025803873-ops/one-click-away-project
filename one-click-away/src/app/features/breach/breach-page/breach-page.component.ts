@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, inject, Input } from '@angular/core';
+import { Component, OnDestroy, OnInit, inject, Input, signal } from '@angular/core';
 import { LongPressDirective } from '../../../shared/directives/long-press.directive';
 import { GameStateService } from '../../../core/services/game-state.service';
 import { CountdownService } from '../../../core/services/countdown.service';
@@ -9,10 +9,11 @@ import { RecoveryDialogComponent } from '../recovery-dialog/recovery-dialog.comp
 import { Router } from '@angular/router';
 import { CountdownBoxComponent } from '../countdown-box/countdown-box.component';
 import { SoundService } from '../../../core/services/sound.service';
+import { HazardStripesComponent } from '../../../shared/components/hazard-stripes/hazard-stripes.component';
 
 @Component({
   selector: 'app-breach-page',
-  imports: [CountdownBoxComponent, FilesPanelComponent, AttackerTerminalComponent, SystemAlertComponent, RecoveryDialogComponent, LongPressDirective],
+  imports: [CountdownBoxComponent, HazardStripesComponent, FilesPanelComponent, AttackerTerminalComponent, SystemAlertComponent, RecoveryDialogComponent, LongPressDirective],
   templateUrl: './breach-page.component.html',
   styleUrl: './breach-page.component.scss'
 })
@@ -24,7 +25,7 @@ export class BreachPageComponent implements OnInit, OnDestroy {
 
   private router = inject(Router);
   private finishTimeoutId?: ReturnType<typeof setTimeout>;
-
+  readonly shaking = signal(false);
 
   ngOnInit(): void {
     this.game.loadMockSession();
@@ -61,8 +62,13 @@ export class BreachPageComponent implements OnInit, OnDestroy {
       } else {
         this.timer.penalty(5);
         this.sound.play('wrong');
+        this.shakeScreen();
       }
     });
+  }
+  private shakeScreen(): void {
+    this.shaking.set(true);
+    setTimeout(() => this.shaking.set(false), 450);
   }
   private goToSummary(): void {
     if (this.finishTimeoutId) return;

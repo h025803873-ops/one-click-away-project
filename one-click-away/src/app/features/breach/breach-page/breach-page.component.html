@@ -1,20 +1,43 @@
-<div class="breach">
-  <app-countdown-box
-    appLongPress
-    (longPressed)="game.openRecovery()"
-    [seconds]="timer.timeLeft()"
-    [critical]="timer.isCritical()"
-    [deletedPercent]="game.deletedPercent()"
-  />
+<div class="breach" [class.critical]="timer.isCritical()" [class.shake]="shaking()">
+  <app-hazard-stripes label="⚠ מתקפה פעילה · המחשב נעול ⚠" />
 
-  <div class="panels">
-    <app-files-panel [files]="game.files()" [deletedCount]="game.deletedCount()" />
-    <app-attacker-terminal #terminal [lines]="game.terminalLines()" [highlightedId]="game.highlightedLineId()" />
-  </div>
+  <header class="headline">
+    <h1 class="title" data-text="המחשב שלך ננעל">המחשב שלך ננעל</h1>
+    <p class="subtitle">הקבצים שלך נמחקים אחד אחרי השני. רק מפתח הביטול יעצור את זה.</p>
+  </header>
+
+  <main class="grid">
+    <app-files-panel class="files" [files]="game.files()" [deletedCount]="game.deletedCount()" />
+
+    <div class="center">
+      <app-countdown-box
+        appLongPress
+        (longPressed)="game.openRecovery()"
+        [seconds]="timer.timeLeft()"
+        [critical]="timer.isCritical()"
+        [deletedPercent]="game.deletedPercent()"
+      />
+    </div>
+
+    <app-attacker-terminal
+      #terminal
+      class="term"
+      [lines]="game.terminalLines()"
+      [highlightedId]="game.highlightedLineId()"
+    />
+  </main>
+
+  <app-hazard-stripes />
+
+  <div class="fx scanlines"></div>
+  <div class="fx noise"></div>
+  <div class="fx vignette"></div>
+
   @if (game.currentAlert(); as alert) {
-  <app-system-alert [alert]="alert" (showInLog)="terminal.scrollToHighlighted()" (closed)="game.dismissAlert()" />
+    <app-system-alert [alert]="alert" (showInLog)="terminal.scrollToHighlighted()" (closed)="game.dismissAlert()" />
   }
-    @if (game.showRecovery()) {
+
+  @if (game.showRecovery()) {
     <app-recovery-dialog
       [wrongAttempts]="game.wrongAttempts()"
       [solved]="game.stage() === 'SOLVED'"
@@ -22,9 +45,10 @@
       (cancelled)="game.closeRecovery()"
     />
   }
-    @if (game.stage() === 'FAILED') {
+
+  @if (game.stage() === 'FAILED') {
     <div class="game-over">
-      <h2>הזמן נגמר</h2>
+      <h2 class="title" data-text="המחיקה הושלמה">המחיקה הושלמה</h2>
       <p>כל הקבצים נמחקו.</p>
     </div>
   }
