@@ -6,67 +6,58 @@
   touch-action: manipulation;
 }
 
-.timer-box {
-  padding: 20px 44px 18px;
-  text-align: center;
-  border: 1px solid #5a1520;
-  border-radius: 16px;
-  background: rgba(27, 10, 14, 0.9);
-  box-shadow: 0 0 40px rgba(255, 59, 78, 0.35);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-/* בזמן לחיצה ארוכה (המחלקה pressing מגיעה מהדיירקטיבה appLongPress) */
-:host(.pressing) .timer-box {
-  border-color: var(--recovery);
-  box-shadow: 0 0 40px rgba(46, 196, 214, 0.5);
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .label {
-  display: block;
   color: #ff8a95;
   font-size: 1.05rem;
 }
 
-.label.small {
-  margin-top: 8px;
-  font-size: 0.95rem;
-}
-
 .time {
-  display: inline-block;
   direction: ltr;
   font-family: var(--font-mono);
-  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-size: min(8vw, 13vh);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
   color: var(--danger);
-  text-shadow: 0 0 20px rgba(255, 59, 78, 0.8);
+  text-shadow: 0 0 22px rgba(255, 59, 78, 0.85);
+  transition: color 0.2s, text-shadow 0.2s;
+  animation: flicker 5s steps(1) infinite;
 }
 
-.progress {
-  height: 6px;
-  margin-top: 10px;
-  border-radius: 3px;
-  background: rgba(255, 59, 78, 0.15);
-  overflow: hidden;
+/* בזמן לחיצה ארוכה (המחלקה pressing מגיעה מהדיירקטיבה appLongPress) */
+:host(.pressing) .time {
+  color: var(--recovery);
+  text-shadow: 0 0 22px rgba(46, 196, 214, 0.85);
 }
 
-.progress-fill {
-  height: 100%;
-  background: var(--danger);
-  transition: width 0.4s linear;
+/* הספרות מהבהבות לרגע, כמו מסך שמתקלקל */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 0.35; }
+  42% { opacity: 1; }
+  77% { opacity: 0.5; transform: translateX(3px); }
+  78% { opacity: 1; transform: none; }
 }
 
 .critical .time {
-  animation: pulse 0.5s infinite alternate;
+  animation: pulse 0.5s infinite alternate, flicker 2s steps(1) infinite;
 }
 
 @keyframes pulse {
   from { transform: scale(1); }
-  to { transform: scale(1.05); }
+  to { transform: scale(1.06); }
+}
+
+@media (max-width: 900px) {
+  .time { font-size: 18vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .time,
   .critical .time { animation: none; }
 }

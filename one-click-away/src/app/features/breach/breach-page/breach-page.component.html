@@ -1,40 +1,68 @@
 <div class="breach" [class.critical]="timer.isCritical()" [class.shake]="shaking()">
   <app-hazard-stripes label="⚠ מתקפה פעילה · המחשב נעול ⚠" />
 
-  <header class="headline">
-    <h1 class="title" data-text="המחשב שלך ננעל">המחשב שלך ננעל</h1>
-    <p class="subtitle">הקבצים שלך נמחקים אחד אחרי השני. רק מפתח הביטול יעצור את זה.</p>
-  </header>
+  <!-- זרם נתונים חלש ברקע -->
+  <div class="data-rain" aria-hidden="true">{{ dataRain }}</div>
 
-  <main class="grid">
+  <main class="layout">
     <app-files-panel class="files" [files]="game.files()" [deletedCount]="game.deletedCount()" />
 
-    <div class="center">
-      <app-countdown-box
-        appLongPress
-        (longPressed)="game.openRecovery()"
-        [seconds]="timer.timeLeft()"
-        [critical]="timer.isCritical()"
-        [deletedPercent]="game.deletedPercent()"
-      />
-    </div>
+    <section class="main">
+      <!-- כרטיס עליון: כותרת | קו | טיימר, ומתחתם פס מחיקה ורמז -->
+      <div class="hero">
+        <div class="hero-top">
+          <header class="headline">
+            <h1 class="title" data-text="המחשב שלך ננעל">המחשב שלך ננעל</h1>
+            <p class="subtitle">רק מפתח הביטול יעצור את המחיקה.</p>
+          </header>
 
-    <app-attacker-terminal
-      #terminal
-      class="term"
-      [lines]="game.terminalLines()"
-      [highlightedId]="game.highlightedLineId()"
-    />
+          <span class="divider"></span>
+
+          <app-countdown-box
+            appLongPress
+            (longPressed)="game.openRecovery()"
+            [seconds]="timer.timeLeft()"
+            [critical]="timer.isCritical()"
+          />
+        </div>
+
+        <div class="hero-bottom">
+          <div class="progress">
+            <div class="progress-fill" [style.width.%]="game.deletedPercent() * 100"></div>
+          </div>
+          <span class="percent">נמחקו {{ game.deletedPercent() | percent }}</span>
+
+          <!-- רמז שמופיע בהדרגה: קודם חלש, ואחר כך בולט -->
+          @if (showHint()) {
+            <span class="hint" [class.strong]="strongHint()">
+              <span class="desktop">⌨ מסוף שחזור · החזיקו <kbd>Shift</kbd></span>
+              <span class="mobile">⌨ מסוף שחזור · לחיצה ארוכה על הטיימר</span>
+            </span>
+          }
+        </div>
+      </div>
+
+      <app-attacker-terminal
+        #terminal
+        class="term"
+        [lines]="game.terminalLines()"
+        [highlightedId]="game.highlightedLineId()"
+        [revealNumbers]="game.numbersRevealed()"
+      />
+    </section>
   </main>
 
   <app-hazard-stripes />
 
   <div class="fx scanlines"></div>
   <div class="fx noise"></div>
+  <div class="fx tear"></div>
   <div class="fx vignette"></div>
 
   @if (game.currentAlert(); as alert) {
-    <app-system-alert [alert]="alert" (showInLog)="terminal.scrollToHighlighted()" (closed)="game.dismissAlert()" />
+    @for (a of [alert]; track a.id) {
+      <app-system-alert [alert]="a" (showInLog)="terminal.scrollToHighlighted()" (closed)="game.dismissAlert()" />
+    }
   }
 
   @if (game.showRecovery()) {

@@ -1,27 +1,41 @@
-<section class="terminal" dir="ltr" (mouseenter)="pause()" (mouseleave)="resume()">
-  <header class="terminal-head">
-    <span class="dot red"></span>
-    <span class="dot yellow"></span>
-    <span class="dot green"></span>
-    <span class="title">attacker&#64;remote: ~/ransom_core</span>
+<section class="cmd" dir="ltr" (mouseenter)="pause()" (mouseleave)="resume()">
+  <header class="titlebar">
+    <span class="icon">C:\</span>
+    <span class="title">Administrator: C:\Windows\system32\cmd.exe</span>
     @if (paused()) {
-      <span class="paused">— paused —</span>
+      <span class="paused">[paused]</span>
     }
+    <span class="controls">
+      <span>&#8212;</span>
+      <span>&#9633;</span>
+      <span class="close">&#10005;</span>
+    </span>
   </header>
 
-  <div class="terminal-body">
+  <div class="body">
     <div class="lines">
+      <div class="line dim">ransom_core remote shell [Version 4.2.1337]</div>
+      <div class="line dim">(c) unknown. All rights reserved.</div>
+      <div class="line">&nbsp;</div>
+      <div class="line">C:\Users\student_04&gt; ransom_core.exe --silent</div>
+
       @for (line of visibleLines; track line.id) {
         <div
-          class="line"
+          class="line typed"
           [class.warn]="line.kind === 'warn'"
           [class.highlighted]="line.id === highlightedId"
         >
-          <span class="time">[{{ line.time }}]</span>
-          <span class="text">{{ line.text }}</span>
+          @for (part of splitNumbers(line.text); track $index) {
+            @if (part.isNumber) {
+              <span class="num" [class.reveal]="revealNumbers">{{ part.text }}</span>
+            } @else {
+              <span>{{ part.text }}</span>
+            }
+          }
         </div>
       }
-      <span class="cursor">_</span>
+
+      <div class="line">C:\Users\student_04&gt;<span class="cursor">_</span></div>
     </div>
   </div>
 </section>

@@ -1,17 +1,18 @@
 .alert {
   position: fixed;
   left: 24px;
-  bottom: 24px;
+  bottom: 52px;
   z-index: 50;
   width: 340px;
   max-width: calc(100vw - 48px);
-  border: 1px solid #3a3f4b;
+  border: 1px solid var(--danger);
+  border-right: 5px solid var(--danger);
   border-radius: 10px;
   background: #1b1e25;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
   color: var(--text);
   overflow: hidden;
-  animation: slide-in 0.3s ease-out;
+  animation: slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .alert-head {
@@ -81,14 +82,25 @@
   color: var(--recovery);
 }
 
+/* כניסה: מחליקה מצד שמאל עם "קפיצה" קטנה בסוף */
 @keyframes slide-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translateX(-115%) scale(0.96); filter: blur(4px); }
+  70% { opacity: 1; transform: translateX(10px) scale(1); filter: blur(0); }
+  100% { opacity: 1; transform: translateX(0); }
 }
-/* במחשב: בפינה העליונה, כדי לא להסתיר את מסוף התוקף */
-@media (min-width: 901px) {
-  .alert {
-    top: 60px;
-    bottom: auto;
-  }
+
+/* יציאה: חוזרת חלק לצד שמאל ונעלמת */
+@keyframes slide-out {
+  0% { opacity: 1; transform: translateX(0); }
+  25% { transform: translateX(10px); }
+  100% { opacity: 0; transform: translateX(-115%) scale(0.96); filter: blur(4px); }
+}
+
+.alert.leaving {
+  animation: slide-out 0.45s cubic-bezier(0.55, 0, 0.8, 0.2) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert,
+  .alert.leaving { animation: none; }
 }

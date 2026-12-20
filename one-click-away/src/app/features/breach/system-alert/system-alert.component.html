@@ -1,5 +1,5 @@
-<div class="alert" role="alertdialog">
-  <header class="alert-head">
+<div class="alert" [class.leaving]="leaving()" role="alertdialog">
+    <header class="alert-head">
     <span class="shield">🛡</span>
     <span class="app-name">מערכת הגנה</span>
     <button class="x" type="button" (click)="onClose()">×</button>

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 // צלילים קצרים שמתנגנים פעם אחת
-export type SoundName = 'glitch' | 'alarm' | 'tick' | 'wrong' | 'success' | 'fail';
+export type SoundName = 'glitch' | 'alarm' | 'tick' | 'wrong' | 'success' | 'fail' | 'alert';
 
 // פסקולים ארוכים שמתנגנים בלופ, אחד בכל רגע
 export type MusicName = 'inbox' | 'tension' | 'critical' | 'win' | 'lose' | 'control';

@@ -1,30 +1,162 @@
-.panel {
-  width: 100%;
-  max-width: 560px;
-  border: 1px solid #5a1520;
-  border-radius: 12px;
-  background: rgba(27, 10, 14, 0.85);
-  overflow: hidden;
+:host {
+  display: block;
+  height: 100%;
 }
 
-.panel-head {
+/* חלון בסגנון מערכת ההפעלה */
+.win {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #3a3a3a;
+  background: #191919;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 59, 78, 0.15);
+  overflow: hidden;
+  font-family: 'Segoe UI', var(--font-sans, system-ui), sans-serif;
+}
+
+.titlebar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding-right: 10px;
+  background: #202020;
+  color: #f2f2f2;
+  font-size: 0.8rem;
+}
+
+.t-controls {
+  display: flex;
+  margin-right: auto;
+  height: 100%;
+
+  span {
+    width: 40px;
+    display: grid;
+    place-items: center;
+    color: #bbb;
+  }
+}
+
+.body {
+  flex: none;
+  padding: 12px 16px 10px;
+  color: #e6e6e6;
+}
+
+.from {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #bdbdbd;
+
+  b {
+    color: #e6e6e6;
+    font-weight: 600;
+  }
+}
+
+.pct {
+  margin: 4px 0 10px;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: #fff;
+}
+
+/* גרף מהירות */
+.graph {
+  position: relative;
+  height: 78px;
+  border: 1px solid #333;
+  background:
+    linear-gradient(#262626 1px, transparent 1px) 0 0 / 100% 25%,
+    #141414;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scaleX(-1); /* באתר RTL – הזמן מתקדם מימין לשמאל כמו הטקסט */
+  }
+}
+
+.area {
+  fill: rgba(232, 16, 44, 0.35);
+}
+
+.line {
+  fill: none;
+  stroke: #ff3b4e;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.speed {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 1px 6px;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.75rem;
+  color: #ddd;
+
+  b {
+    color: #fff;
+    font-family: var(--font-mono);
+  }
+}
+
+.details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 3px 10px;
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+
+  dt {
+    color: #9a9a9a;
+  }
+
+  dd {
+    margin: 0;
+    color: #e6e6e6;
+    min-width: 0;
+  }
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: right;
+  font-family: var(--font-mono);
+}
+
+.log-head {
+  flex: none;
   display: flex;
   justify-content: space-between;
-  padding: 10px 12px;
-  background: rgba(200, 16, 46, 0.18);
-  color: var(--danger);
-  font-weight: 700;
+  padding: 6px 16px;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #2a2a2a;
+  background: #141414;
+  color: #9a9a9a;
+  font-size: 0.75rem;
+
+  .count {
+    font-family: var(--font-mono);
+    color: #ff6b78;
+  }
 }
 
-.counter {
-  font-family: var(--font-mono);
-  direction: ltr;
-}
-.panels {
-  width: 100%;
-  max-width: 1160px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
+/* יומן המחיקה – כמו פלט של כלי מחיקה אמיתי */
+.feed {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 4px 0;
+  background: #0c0c0c;
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
 }

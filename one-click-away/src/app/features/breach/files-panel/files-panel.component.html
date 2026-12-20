@@ -1,10 +1,42 @@
-<section class="panel">
-  <header class="panel-head">
-    <span class="title">קבצים שנמחקים עכשיו</span>
-    <span class="counter">{{ deletedCount }} / {{ files.length }}</span>
+<section class="win">
+  <!-- פס כותרת כמו של חלון מחיקה במחשב -->
+  <header class="titlebar">
+    <span class="t-icon">🗑</span>
+    <span class="t-title">מוחק {{ files.length | number }} פריטים</span>
+    <span class="t-controls"><span>&#8212;</span><span>&#10005;</span></span>
   </header>
 
-  @for (file of files; track file.id) {
-    <app-file-row [file]="file" />
-  }
+  <div class="body">
+    <p class="from">מוחק {{ files.length | number }} פריטים מתוך <b dir="ltr">C:\Users\student_04</b></p>
+    <p class="pct">{{ percent | percent }} הושלמו</p>
+
+    <!-- גרף מהירות המחיקה -->
+    <div class="graph">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
+        <polygon class="area" [attr.points]="areaPoints" />
+        <polyline class="line" [attr.points]="linePoints" />
+      </svg>
+      <span class="speed">מהירות: <b dir="ltr">{{ currentSpeed | fileSize }}/s</b></span>
+    </div>
+
+    <dl class="details">
+      <dt>שם:</dt>
+      <dd class="name" dir="ltr">{{ deletingNowName | windowsPath: false }}</dd>
+      <dt>זמן שנותר:</dt>
+      <dd>בערך {{ secondsRemaining }} שניות</dd>
+      <dt>פריטים שנותרו:</dt>
+      <dd>{{ itemsRemaining | number }} ({{ bytesRemaining | fileSize }})</dd>
+    </dl>
+  </div>
+
+  <div class="log-head">
+    <span>יומן מחיקה</span>
+    <span class="count" dir="ltr">{{ deletedCount | number }} deleted</span>
+  </div>
+
+  <div class="feed" dir="ltr">
+    @for (file of recentDeleted; track file.id; let i = $index) {
+      <app-file-row [file]="file" [style.--delay]="delayFor(i)" />
+    }
+  </div>
 </section>

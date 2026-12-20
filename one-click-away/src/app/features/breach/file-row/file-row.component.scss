@@ -1,14 +1,31 @@
+:host {
+  display: block;
+  overflow: hidden;
+  /* כל שורה "נפתחת" מגובה 0 – כך השורות נכנסות ברצף, אחת אחרי השנייה */
+  animation: row-in 0.25s ease-out both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes row-in {
+  from { max-height: 0; opacity: 0; }
+  to { max-height: 30px; opacity: 1; }
+}
+
 .row {
   display: grid;
-  grid-template-columns: 1fr 70px 60px;
-  gap: 12px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: center;
-  padding: 8px 12px;
-  border-bottom: 1px solid rgba(255, 59, 78, 0.15);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--text);
-  transition: opacity 0.4s, color 0.4s;
+  padding: 2px 12px;
+  font-family: 'Consolas', var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #a8a8a8;
+}
+
+.mark {
+  color: #ff4d5e;
+  font-weight: 700;
 }
 
 .path {
@@ -17,43 +34,10 @@
   text-overflow: ellipsis;
 }
 
-.path::before {
-  content: '■ ';
-  color: var(--muted);
-}
-
 .size {
-  color: var(--muted);
-  text-align: left;
+  color: #6f6f6f;
 }
 
-.status {
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 0.75rem;
-  text-align: center;
-  color: var(--muted);
-  border: 1px solid #333;
-}
-
-.type-doc .path::before { color: #4ea1ff; }
-.type-sheet .path::before { color: #3ecf8e; }
-.type-image .path::before { color: #f5a623; }
-.type-pdf .path::before { color: #ff6b6b; }
-.type-zip .path::before { color: #b37feb; }
-.type-backup .path::before { color: #8a93a3; }
-
-.deleted {
-  opacity: 0.45;
-
-  .path {
-    color: var(--danger);
-    text-decoration: line-through;
-  }
-
-  .status {
-    color: #fff;
-    background: var(--danger-deep);
-    border-color: var(--danger-deep);
-  }
+@media (prefers-reduced-motion: reduce) {
+  :host { animation: none; }
 }

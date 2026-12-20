@@ -24,6 +24,33 @@ export const MOCK_CREDENTIALS: LeakedCredential[] = [
   { service: 'רשת חברתית', domain: 'social.amet.com', fakePassword: 'Pa$$w0rd77', exposed: false },
   { service: 'חנות מקוונת', domain: 'shop.sit.store', fakePassword: 'qwerty2025', exposed: false },
 ];
+// קבצים מדומים רבים למסך המחיקה – נוצרים לפי משך המשחק
+const FOLDERS = ['מסמכים', 'תמונות', 'לימודים', 'פרויקטים', 'הורדות', 'גיבויים', 'שולחן_עבודה'];
+const NAMES = ['סיכום', 'עבודה', 'מצגת', 'טיול', 'אירוע', 'משימה', 'טיוטה', 'מבחן', 'תרגיל', 'רשימה', 'קבלה', 'תעודה'];
+const TYPES = [
+  { ext: 'docx', type: 'doc', min: 20000, max: 900000 },
+  { ext: 'jpg', type: 'image', min: 800000, max: 6000000 },
+  { ext: 'xlsx', type: 'sheet', min: 15000, max: 400000 },
+  { ext: 'pdf', type: 'pdf', min: 100000, max: 3000000 },
+  { ext: 'zip', type: 'zip', min: 2000000, max: 40000000 },
+  { ext: 'bak', type: 'backup', min: 5000000, max: 90000000 },
+];
+
+function buildFakeFiles(count: number): FakeFile[] {
+  return Array.from({ length: count }, (_, i): FakeFile => {
+    const t = TYPES[i % TYPES.length];
+    const folder = FOLDERS[(i * 3) % FOLDERS.length];
+    const name = NAMES[(i * 5) % NAMES.length];
+    return {
+      id: `f${i}`,
+      path: `${folder}/${name}_${i + 1}.${t.ext}`,
+      type: t.type,
+      sizeBytes: t.min + ((i * 7919) % (t.max - t.min)),
+      status: 'ok',
+    };
+  });
+}
+
 const MOCK_TERMINAL: TerminalLine[] = [
   { id: 'l1', atSecond: 1, kind: 'normal', text: 'session hijacked · user: student_04' },
   { id: 'l2', atSecond: 2, kind: 'normal', text: 'copying saved passwords from browser ... 37 found' },
@@ -89,6 +116,7 @@ export class GameStateService {
   readonly files = signal<FakeFile[]>([]);
   readonly wrongAttempts = signal(0);
   readonly recoveryUnlocked = signal(false);
+  readonly numbersRevealed = signal(false);
 
   readonly terminalLines = signal<TerminalLine[]>([]);
   readonly currentAlert = signal<SystemAlert | null>(null);
@@ -122,9 +150,10 @@ export class GameStateService {
     this.stage.set('LOCKED');
     this.durationSeconds.set(this.durationSeconds() || 59);
     this.elapsedSeconds.set(0);
-    this.files.set(MOCK_FILES.map((f) => ({ ...f })));
+    this.files.set(buildFakeFiles(this.durationSeconds() * 8));
     this.wrongAttempts.set(0);
     this.recoveryUnlocked.set(true);
+    this.numbersRevealed.set(false);
 
     this.terminalScript = MOCK_TERMINAL;
     this.alertScript = MOCK_ALERTS;
@@ -149,6 +178,7 @@ export class GameStateService {
   openRecovery(): void {
     if (this.stage() === 'LOCKED' && this.recoveryUnlocked()) {
       this.stage.set('RECOVERY');
+      this.numbersRevealed.set(true);
     }
   }
 
@@ -187,16 +217,12 @@ export class GameStateService {
     this.stage.set(stage);
   }
   private updateDeletedFiles(elapsed: number): void {
-    const shouldBeDeleted = Math.min(Math.floor(elapsed / 5), this.files().length);
-    while (this.deletedCount() < shouldBeDeleted) {
-      this.deleteNextFile();
-    }
-  }
-  private deleteNextFile(): void {
-    const index = this.files().findIndex((f) => f.status !== 'deleted');
-    if (index === -1) return;
+    const total = this.files().length;
+    const shouldBeDeleted = Math.min(total, Math.floor((elapsed / this.durationSeconds()) * total));
     this.files.update((list) =>
-      list.map((f, i): FakeFile => (i === index ? { ...f, status: 'deleted' } : f))
+      list.map((f, i): FakeFile =>
+        i < shouldBeDeleted && f.status !== 'deleted' ? { ...f, status: 'deleted' } : f
+      )
     );
   }
 

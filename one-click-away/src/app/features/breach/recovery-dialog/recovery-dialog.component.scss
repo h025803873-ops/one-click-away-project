@@ -1,3 +1,4 @@
+/* בלי רקע כהה ובלי טשטוש – המשחק ממשיך לרוץ ורואים את כל המסך */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -5,12 +6,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(5, 3, 4, 0.75);
-  backdrop-filter: blur(3px);
+  pointer-events: none;
 }
 
 .dialog {
-  width: 360px;
+  pointer-events: auto;
+  width: 380px;
   max-width: calc(100vw - 32px);
   padding: 24px;
   text-align: center;
@@ -25,6 +26,17 @@
   margin: 0 0 8px;
   color: var(--recovery);
   font-size: 1.3rem;
+}
+
+.tip {
+  margin: -8px 0 16px;
+  padding: 8px 10px;
+  border: 1px dashed rgba(249, 241, 165, 0.6);
+  border-radius: 8px;
+  background: rgba(249, 241, 165, 0.08);
+  color: #f9f1a5;
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 
 .message {

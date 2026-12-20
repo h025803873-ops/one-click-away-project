@@ -1,93 +1,148 @@
-.terminal {
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
+.cmd {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  max-width: 560px;
-  border: 1px solid #1f3a2a;
-  border-radius: 10px;
-  background: #05080a;
-  box-shadow: 0 0 30px rgba(0, 255, 120, 0.08);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  border: 1px solid #3a3a3a;
+  background: #0c0c0c;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 59, 78, 0.15);
+  font-family: 'Consolas', 'Cascadia Mono', var(--font-mono);
+  font-size: 0.98rem;
+  color: #d9d9d9;
   overflow: hidden;
 }
 
-.terminal-head {
+/* פס הכותרת של החלון */
+.titlebar {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  background: #0d1512;
-  border-bottom: 1px solid #1f3a2a;
+  gap: 8px;
+  flex: none;
+  height: 32px;
+  padding-left: 10px;
+  background: #1f1f1f;
+  color: #f2f2f2;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 0.8rem;
+  user-select: none;
 }
 
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+.icon {
+  padding: 0 3px;
+  background: #0c0c0c;
+  border: 1px solid #555;
+  font-family: 'Consolas', var(--font-mono);
+  font-size: 0.65rem;
 }
-
-.red { background: #ff5f57; }
-.yellow { background: #febc2e; }
-.green { background: #28c840; }
 
 .title {
-  margin-left: 8px;
-  color: #6b8f7a;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .paused {
-  margin-left: auto;
-  color: #febc2e;
+  color: #f9f1a5;
 }
 
-.terminal-body {
-  height: 260px;
+.controls {
+  display: flex;
+  margin-left: auto;
+  height: 100%;
+
+  span {
+    width: 40px;
+    display: grid;
+    place-items: center;
+    color: #bbb;
+  }
+
+  .close:hover {
+    background: #c42b1c;
+    color: #fff;
+  }
+}
+
+/* גוף החלון – תמיד גלול לשורה האחרונה */
+.body {
+  flex: 1;
+  min-height: 260px;
   overflow-y: auto;
   display: flex;
   flex-direction: column-reverse;
-  padding: 10px 12px;
+  padding: 10px 14px;
 }
 
 .line {
-  padding: 1px 4px;
-  color: #3ddc84;
-  opacity: 0.85;
   white-space: pre-wrap;
-  animation: appear 0.25s ease-out;
+  line-height: 1.45;
 }
 
-.time {
-  margin-right: 8px;
-  color: #2f6b4a;
+.dim {
+  color: #8a8a8a;
+}
+
+/* כל שורה חדשה "מוקלדת" משמאל לימין */
+.typed {
+  animation: type 0.6s steps(28, end);
 }
 
 .warn {
-  color: var(--danger);
+  color: #ff4d5e;
   font-weight: 700;
-  opacity: 1;
 }
 
 .highlighted {
-  border: 1px solid #febc2e;
-  border-radius: 3px;
-  background: rgba(254, 188, 46, 0.12);
+  outline: 1px solid #f9f1a5;
+  background: rgba(249, 241, 165, 0.12);
+  color: #f9f1a5;
   animation: mark 1s ease-in-out infinite alternate;
 }
 
 .cursor {
-  color: #3ddc84;
   animation: blink 1s steps(1) infinite;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 0.85; transform: translateY(0); }
+/* מילות המספרים – אחרי שנפתח מסוף השחזור הן נצבעות ומהבהבות */
+.num.reveal {
+  padding: 0 3px;
+  border-radius: 3px;
+  background: #f9f1a5;
+  color: #0c0c0c;
+  font-weight: 700;
+  animation: num-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes num-glow {
+  from { box-shadow: 0 0 0 rgba(249, 241, 165, 0); }
+  to { box-shadow: 0 0 14px rgba(249, 241, 165, 0.9); }
+}
+
+@keyframes type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 @keyframes mark {
-  from { box-shadow: 0 0 0 rgba(254, 188, 46, 0); }
-  to { box-shadow: 0 0 12px rgba(254, 188, 46, 0.6); }
+  from { box-shadow: 0 0 0 rgba(249, 241, 165, 0); }
+  to { box-shadow: 0 0 14px rgba(249, 241, 165, 0.6); }
 }
 
 @keyframes blink {
   50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typed,
+  .highlighted,
+  .num.reveal,
+  .cursor {
+    animation: none;
+  }
 }
