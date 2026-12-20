@@ -1,9 +1,11 @@
 <div class="breach">
-  <div class="timer-box" appLongPress (longPressed)="game.openRecovery()" [class.critical]="timer.isCritical()">
-    <span class="label">מחיקת הדיסק בעוד</span>
-    <span class="time">{{ timer.timeLeft() | countdown }}</span>
-    <span class="label">נמחקו מהדיסק: {{ game.deletedPercent() | percent }}</span>
-  </div>
+  <app-countdown-box
+    appLongPress
+    (longPressed)="game.openRecovery()"
+    [seconds]="timer.timeLeft()"
+    [critical]="timer.isCritical()"
+    [deletedPercent]="game.deletedPercent()"
+  />
 
   <div class="panels">
     <app-files-panel [files]="game.files()" [deletedCount]="game.deletedCount()" />

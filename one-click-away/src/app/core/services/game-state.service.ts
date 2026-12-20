@@ -1,13 +1,13 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { GameStage } from '../models/game-stage.model';
 import { FakeFile } from '../models/fake-file.model';
 import { SystemAlert } from '../models/system-alert.model';
 import { TerminalLine } from '../models/terminal-line.model';
-import { Observable, map, tap } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { GameResult } from '../models/game-result.model';
-import { environment } from '../../../environments/environment';
-const MOCK_FILES: FakeFile[] = [
+import { LeakedCredential } from '../models/leaked-credential.model';
+import { SessionApiService } from './session-api.service';
+export const MOCK_FILES: FakeFile[] = [
   { id: 'f1', path: 'מסמכים/סיכום_שיעור.docx', type: 'doc', sizeBytes: 245000, status: 'ok' },
   { id: 'f2', path: 'מסמכים/מערכת_שעות.xlsx', type: 'sheet', sizeBytes: 88000, status: 'ok' },
   { id: 'f3', path: 'תמונות/טיול_שנתי.jpg', type: 'image', sizeBytes: 3200000, status: 'ok' },
@@ -17,11 +17,18 @@ const MOCK_FILES: FakeFile[] = [
   { id: 'f7', path: 'מסמכים/קורות_חיים.docx', type: 'doc', sizeBytes: 64000, status: 'ok' },
   { id: 'f8', path: 'גיבויים/גיבוי_טלפון.bak', type: 'backup', sizeBytes: 54000000, status: 'ok' },
 ];
+export const MOCK_CREDENTIALS: LeakedCredential[] = [
+  { service: 'דואר אלקטרוני', domain: 'mail.lorem.net', fakePassword: 'Lorem#2026', exposed: false },
+  { service: 'אחסון בענן', domain: 'cloud.ipsum.io', fakePassword: 'Kv93!lmq', exposed: false },
+  { service: 'פורטל הלימודים', domain: 'portal.dolor.ac', fakePassword: 'student_04!', exposed: false },
+  { service: 'רשת חברתית', domain: 'social.amet.com', fakePassword: 'Pa$$w0rd77', exposed: false },
+  { service: 'חנות מקוונת', domain: 'shop.sit.store', fakePassword: 'qwerty2025', exposed: false },
+];
 const MOCK_TERMINAL: TerminalLine[] = [
   { id: 'l1', atSecond: 1, kind: 'normal', text: 'session hijacked · user: student_04' },
   { id: 'l2', atSecond: 2, kind: 'normal', text: 'copying saved passwords from browser ... 37 found' },
   { id: 'l3', atSecond: 4, kind: 'normal', text: 'connecting to relay node ZERO ...' },
-  { id: 'l4', atSecond: 5, kind: 'normal', text: 'sending message to contacts (248) ...' },
+  { id: 'l4', atSecond: 5, kind: 'normal', text: 'scanning local network ...' },
   { id: 'l5', atSecond: 7, kind: 'normal', text: 'encrypting /documents ... 61%' },
   { id: 'l6', atSecond: 8, kind: 'warn', text: '!! warning: kill switch armed' },
   { id: 'l7', atSecond: 10, kind: 'normal', text: 'retry TWO of 3 ...' },
@@ -71,13 +78,11 @@ const MOCK_ALERTS: SystemAlert[] = [
   },
 ];
 
-export const MOCK_CODE = '0257';
 @Injectable({
   providedIn: 'root'
 })
 export class GameStateService {
-  private http = inject(HttpClient);
-  private readonly api = environment.apiUrl;
+  private sessionApi = inject(SessionApiService);
   readonly stage = signal<GameStage>('INVITE');
   readonly durationSeconds = signal(0);
   readonly elapsedSeconds = signal(0);
@@ -163,8 +168,7 @@ export class GameStateService {
     });
   }
   submitCode(code: string): Observable<boolean> {
-    return this.http.post<{ success: boolean }>(`${this.api}/verify`, { code }).pipe(
-      map((res) => res.success),
+    return this.sessionApi.verifyCode(code).pipe(
       tap((ok) => this.applyCodeResult(ok)),
     );
   }

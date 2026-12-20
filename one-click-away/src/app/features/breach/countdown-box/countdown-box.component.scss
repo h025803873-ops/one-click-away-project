@@ -1,0 +1,72 @@
+:host {
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.timer-box {
+  padding: 20px 44px 18px;
+  text-align: center;
+  border: 1px solid #5a1520;
+  border-radius: 16px;
+  background: rgba(27, 10, 14, 0.9);
+  box-shadow: 0 0 40px rgba(255, 59, 78, 0.35);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* בזמן לחיצה ארוכה (המחלקה pressing מגיעה מהדיירקטיבה appLongPress) */
+:host(.pressing) .timer-box {
+  border-color: var(--recovery);
+  box-shadow: 0 0 40px rgba(46, 196, 214, 0.5);
+}
+
+.label {
+  display: block;
+  color: #ff8a95;
+  font-size: 1.05rem;
+}
+
+.label.small {
+  margin-top: 8px;
+  font-size: 0.95rem;
+}
+
+.time {
+  display: inline-block;
+  direction: ltr;
+  font-family: var(--font-mono);
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--danger);
+  text-shadow: 0 0 20px rgba(255, 59, 78, 0.8);
+}
+
+.progress {
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: rgba(255, 59, 78, 0.15);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--danger);
+  transition: width 0.4s linear;
+}
+
+.critical .time {
+  animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .critical .time { animation: none; }
+}

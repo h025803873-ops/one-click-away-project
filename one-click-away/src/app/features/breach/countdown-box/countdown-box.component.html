@@ -1,1 +1,9 @@
-<p>countdown-box works!</p>
+<div class="timer-box" [class.critical]="critical">
+  <span class="label">מחיקת הדיסק בעוד</span>
+  <span class="time">{{ seconds | countdown }}</span>
+
+  <div class="progress">
+    <div class="progress-fill" [style.width.%]="deletedPercent * 100"></div>
+  </div>
+  <span class="label small">נמחקו מהדיסק: {{ deletedPercent | percent }}</span>
+</div>

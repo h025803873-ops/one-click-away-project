@@ -1,1 +1,16 @@
-<p>encrypt-panel works!</p>
+<section class="panel">
+  <header class="panel-head">
+    <span>הצפנת קבצים</span>
+    <span class="percent">{{ percent | percent }}</span>
+  </header>
+
+  <ul class="list">
+    @for (file of files; track file.id) {
+      <li class="row" [class.encrypted]="file.status === 'encrypted'">
+        <span class="icon">{{ file.status === 'encrypted' ? '🔒' : '📄' }}</span>
+        <span class="path">{{ file.path }}</span>
+        <span class="size">{{ file.sizeBytes | fileSize }}</span>
+      </li>
+    }
+  </ul>
+</section>

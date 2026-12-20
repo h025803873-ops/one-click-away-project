@@ -1,17 +1,18 @@
 <div class="escalation">
-  <div class="warning-icon">⚠</div>
-  <h1 class="title">המתקפה החלה</h1>
+  <header class="top">
+    <div class="warning-icon">⚠</div>
+    <h1 class="title">המתקפה החלה</h1>
 
-  <div class="encrypt">
-    <span class="encrypt-label">מצפין את הקבצים שלך… {{ encryptPercent() }}%</span>
-    <div class="bar">
-      <div class="bar-fill" [style.width.%]="encryptPercent()"></div>
+    <div class="overall">
+      <span class="overall-label">משתלט על המערכת… {{ progress() }}%</span>
+      <div class="bar">
+        <div class="bar-fill" [style.width.%]="progress()"></div>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <ul class="steps">
-    <li>משבית תוכנת אבטחה…</li>
-    <li>נועל גישה למערכת…</li>
-    <li>מוחק עותקי גיבוי…</li>
-  </ul>
+  <div class="panels">
+    <app-passwords-panel [credentials]="credentials()" />
+    <app-encrypt-panel [files]="files()" [percent]="encryptedPercent()" />
+  </div>
 </div>
