@@ -40,6 +40,8 @@ export class InvitePageComponent implements OnInit {
       if (invite) {
         this.invite.set(invite);
         this.game.setDuration(invite.durationSeconds);
+        this.game.setDuration(invite.durationSeconds);
+        this.game.setStage('DOCUMENT'); // נכנסים ישר למסמך
       } else {
         this.notFound.set(true);
       }

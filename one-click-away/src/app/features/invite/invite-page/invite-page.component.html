@@ -6,21 +6,6 @@
     </div>
   }
 
-  @if (invite()) {
-    <!-- רק הקובץ עצמו, באמצע המסך -->
-    <button class="file" type="button" (click)="openAttachment()">
-      <span class="paper">
-        <span class="fold"></span>
-        <span class="lines"><i></i><i></i><i></i><i></i></span>
-        <span class="badge">PDF</span>
-      </span>
-
-      <span class="file-name">{{ attachmentBase }}<span dir="ltr">{{ attachmentExt }}</span></span>
-      <span class="file-size">{{ attachmentSize | fileSize }}</span>
-      <span class="open">לחצו לפתיחה</span>
-    </button>
-  }
-
   @if (game.stage() === 'DOCUMENT') {
     <app-document-viewer [fileName]="attachmentName" (escalate)="onEscalate()" />
   }
