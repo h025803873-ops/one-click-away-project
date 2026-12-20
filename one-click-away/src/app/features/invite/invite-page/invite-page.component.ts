@@ -28,7 +28,7 @@ export class InvitePageComponent implements OnInit {
 
   notFound = signal(false);
   // שם הקובץ מחולק לשניים, כדי שהסיומת .pdf תוצג נכון ליד שם בעברית
-  readonly attachmentBase = 'לוח_מפגשים_פרקטיקום';
+  readonly attachmentBase = 'הגשת_מועמדות';
   readonly attachmentExt = '.pdf';
   readonly attachmentName = this.attachmentBase + this.attachmentExt;
   readonly attachmentSize = 284000;
