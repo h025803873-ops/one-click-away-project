@@ -1,19 +1,30 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, of, catchError } from 'rxjs';
+import { Observable, of, catchError, retry, timer, throwError } from 'rxjs';
 import { Invite } from '../models/invite.model';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
-// נתונים מדומים, עד שיהיה שרת
-
-
 @Injectable({ providedIn: 'root' })
 export class InvitesService {
   private http = inject(HttpClient);
-    private readonly api = environment.apiUrl;
+  private readonly api = environment.apiUrl;
+
   getPublic(id: string): Observable<Invite | null> {
-    return this.http.get<Invite>(`${this.api}/invites/${id}`).pipe(catchError(()=> of(null)));
+    return this.http.get<Invite>(`${this.api}/invites/${id}`).pipe(
+      // אם השרת ישן/לא זמין — מנסים שוב כל 5 שניות, עד דקה (12 פעמים)
+      retry({
+        count: 12,
+        delay: (err) => {
+          if (err.status === 0 || err.status >= 500) {
+            return timer(5000);
+          }
+          return throwError(() => err); // 404 וכו' — לא מנסים שוב
+        },
+      }),
+      catchError(() => of(null)),
+    );
   }
+
   createInvite(
     recipientLabel: string,
     durationSeconds: number,

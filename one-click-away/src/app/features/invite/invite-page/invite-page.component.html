@@ -1,4 +1,11 @@
 <div class="page">
+  @if (loading()) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>טוען מסמך...</p>
+    </div>
+  }
+
   @if (notFound()) {
     <div class="not-found">
       <h1>הקישור אינו תקף</h1>
