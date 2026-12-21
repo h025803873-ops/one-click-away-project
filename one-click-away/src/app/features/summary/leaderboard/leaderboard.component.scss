@@ -1,78 +1,59 @@
+/* כרטיס זכוכית בסגנון ירוק, תואם לעמוד ההצלחה */
 .leaderboard {
-  padding: 20px 24px;
-  border: 1px solid #2a2f3a;
-  border-radius: 16px;
-  background: #11151b;
-  color: var(--text);
+  padding: 22px 24px;
+  border: 1px solid rgba(54, 242, 154, 0.18);
+  border-radius: 18px;
+  background: rgba(10, 24, 18, 0.55);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  color: #eafff3;
 
-  h2 {
-    margin: 0 0 14px;
-    font-size: 1.2rem;
-  }
+  h2 { margin: 0; font-size: 1.2rem; font-weight: 800; color: #fff; }
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-th {
-  padding: 8px 6px;
-  border-bottom: 1px solid #2a2f3a;
-  font-weight: 600;
-  text-align: right;
-  color: var(--muted);
-}
-
-td {
-  padding: 10px 6px;
-  border-bottom: 1px solid #1c2129;
-}
-
-.mono {
-  direction: ltr;
-  text-align: right;
-  font-family: var(--font-mono);
-}
-
-.win {
-  color: #3ddc84;
-}
-
-.loss {
-  color: var(--danger);
-}
-
-.me td {
-  background: rgba(46, 196, 214, 0.12);
-  font-weight: 700;
-}
-
-.empty {
-  text-align: center;
-  color: var(--muted);
-}
 .head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .search {
-  width: 180px;
-  padding: 7px 12px;
-  border: 1px solid #2a2f3a;
-  border-radius: 8px;
-  background: #0b0e13;
-  color: var(--text);
+  width: 190px;
+  padding: 8px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(5, 16, 12, 0.6);
+  color: #eafff3;
   font: inherit;
   font-size: 0.9rem;
 
-  &:focus {
-    outline: none;
-    border-color: var(--recovery);
-  }
+  &::placeholder { color: #5f7a6d; }
+  &:focus { outline: none; border-color: #36f29a; box-shadow: 0 0 0 3px rgba(54, 242, 154, 0.18); }
 }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+
+th {
+  padding: 9px 6px;
+  border-bottom: 1px solid rgba(54, 242, 154, 0.2);
+  font-weight: 600;
+  text-align: right;
+  color: #8fbfa8;
+}
+
+td { padding: 11px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+
+tbody tr { transition: background 0.15s; }
+tbody tr:hover td { background: rgba(54, 242, 154, 0.05); }
+
+.mono { direction: ltr; text-align: right; font-family: var(--font-mono); }
+
+.win { color: #36f29a; font-weight: 700; }
+.loss { color: #ff5a6a; font-weight: 700; }
+
+.me td { background: rgba(54, 242, 154, 0.14); font-weight: 700; }
+.me td:first-child { box-shadow: inset 3px 0 0 #36f29a; }
+
+.empty { text-align: center; color: #8fbfa8; padding: 18px 0; }

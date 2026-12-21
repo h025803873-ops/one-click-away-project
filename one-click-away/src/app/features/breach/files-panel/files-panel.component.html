@@ -13,8 +13,8 @@
     <!-- גרף מהירות המחיקה -->
     <div class="graph">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
-        <polygon class="area" [attr.points]="areaPoints" />
-        <polyline class="line" [attr.points]="linePoints" />
+        <path class="area" [attr.d]="areaPath" />
+        <path class="line" [attr.d]="linePath" />
       </svg>
       <span class="speed">מהירות: <b dir="ltr">{{ currentSpeed | fileSize }}/s</b></span>
     </div>
@@ -36,7 +36,7 @@
 
   <div class="feed" dir="ltr">
     @for (file of recentDeleted; track file.id; let i = $index) {
-      <app-file-row [file]="file" [style.--delay]="delayFor(i)" />
+    <app-file-row [file]="file" [style.--delay]="delayFor(i)" />
     }
   </div>
 </section>

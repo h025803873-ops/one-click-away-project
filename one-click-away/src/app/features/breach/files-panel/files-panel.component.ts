@@ -1,11 +1,13 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { DecimalPipe, PercentPipe } from '@angular/common';
 import { FakeFile } from '../../../core/models/fake-file.model';
 import { FileRowComponent } from '../file-row/file-row.component';
 import { FileSizePipe } from '../../../shared/pipes/file-size.pipe';
 import { WindowsPathPipe } from '../../../shared/pipes/windows-path.pipe';
 
-const GRAPH_POINTS = 30; // כמה שניות אחרונות מוצגות בגרף המהירות
+const GRAPH_POINTS = 56; // כמה נקודות מוצגות בגרף
+const TICK_MS = 120; // כל כמה זמן נוספת נקודה (תנועה חלקה)
+const SCALE = 52_000_000; // תקרת הסקאלה בבתים/שנייה (קבועה – כדי שהגרף לא יקפוץ)
 
 @Component({
   selector: 'app-files-panel',
@@ -13,28 +15,47 @@ const GRAPH_POINTS = 30; // כמה שניות אחרונות מוצגות בגר
   templateUrl: './files-panel.component.html',
   styleUrl: './files-panel.component.scss',
 })
-export class FilesPanelComponent implements OnChanges {
+export class FilesPanelComponent implements OnChanges, OnInit, OnDestroy {
   @Input({ required: true }) files!: FakeFile[];
   @Input({ required: true }) deletedCount!: number;
 
-  // כמה בתים נמחקו בכל שנייה – בשביל גרף המהירות
+  // מהירות המחיקה (בתים/שנייה) לאורך זמן – בשביל הגרף
   speedHistory: number[] = [];
-  // כמה קבצים נמחקו בשנייה האחרונה – בשביל "זמן שנותר"
+  private base = 36_000_000; // מהירות בסיס ~36MB/s, נודדת לאט
   private lastCountStep = 8;
-  private lastBytes = 0;
   private lastCount = 0;
+  private timerId: ReturnType<typeof setInterval> | null = null;
+
+  ngOnInit(): void {
+    // ממלאים היסטוריה התחלתית כדי שהגרף לא יתחיל ריק
+    for (let i = 0; i < GRAPH_POINTS; i++) this.speedHistory.push(this.nextSpeed());
+    // כל טיק מוסיפים נקודה חדשה וגוללים – תנועה חלקה ורציפה
+    this.timerId = setInterval(() => {
+      this.speedHistory = [...this.speedHistory, this.nextSpeed()].slice(-GRAPH_POINTS);
+    }, TICK_MS);
+  }
+
+  ngOnDestroy(): void {
+    if (this.timerId !== null) clearInterval(this.timerId);
+  }
+
+  // מהירות הבאה: צעד קטן ואקראי סביב הבסיס (random walk) – עקומה חלקה וטבעית
+  private nextSpeed(): number {
+    if (this.itemsRemaining <= 0) return 0; // נגמרה המחיקה – המהירות יורדת לאפס
+    this.base += (Math.random() - 0.5) * 3_000_000;
+    this.base = Math.min(42_000_000, Math.max(28_000_000, this.base));
+    const noise = (Math.random() - 0.5) * 6_000_000;
+    return Math.min(48_000_000, Math.max(22_000_000, this.base + noise));
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     const change = changes['deletedCount'];
-    if (!change) return;
-
-    const bytes = this.deletedBytes;
-    if (!change.firstChange) {
-      const step = this.deletedCount - this.lastCount;
-      if (step > 0) this.lastCountStep = step;
-      this.speedHistory = [...this.speedHistory, Math.max(0, bytes - this.lastBytes)].slice(-GRAPH_POINTS);
+    if (!change || change.firstChange) {
+      this.lastCount = this.deletedCount;
+      return;
     }
-    this.lastBytes = bytes;
+    const step = this.deletedCount - this.lastCount;
+    if (step > 0) this.lastCountStep = step;
     this.lastCount = this.deletedCount;
   }
 
@@ -42,17 +63,14 @@ export class FilesPanelComponent implements OnChanges {
     return this.files.length ? this.deletedCount / this.files.length : 0;
   }
 
-  // 14 הקבצים האחרונים שנמחקו, החדש ביותר למעלה
   get recentDeleted(): FakeFile[] {
     return this.files.slice(0, this.deletedCount).slice(-14).reverse();
   }
 
-  // הקובץ שנמחק ממש עכשיו (הבא בתור)
   get deletingNow(): FakeFile | null {
     return this.files[this.deletedCount] ?? null;
   }
 
-  // רק שם הקובץ, בלי התיקייה – כמו בחלון מחיקה אמיתי
   get deletingNowName(): string {
     return this.deletingNow ? this.deletingNow.path.split('/').pop() ?? '' : '—';
   }
@@ -77,22 +95,38 @@ export class FilesPanelComponent implements OnChanges {
     return this.speedHistory[this.speedHistory.length - 1] ?? 0;
   }
 
-  // נקודות הגרף בתוך ריבוע של 100x40 (x משמאל לימין, y מלמטה למעלה)
-  get linePoints(): string {
-    const max = Math.max(...this.speedHistory, 1);
-    return this.speedHistory
-      .map((v, i) => `${(i / (GRAPH_POINTS - 1)) * 100},${40 - (v / max) * 34}`)
-      .join(' ');
+  private get points(): { x: number; y: number }[] {
+    return this.speedHistory.map((v, i) => ({
+      x: (i / (GRAPH_POINTS - 1)) * 100,
+      y: 40 - (Math.min(v, SCALE) / SCALE) * 34 - 2,
+    }));
   }
 
-  // אותו קו, סגור למטה – בשביל המילוי שמתחת לגרף
-  get areaPoints(): string {
-    if (this.speedHistory.length === 0) return '';
-    const lastX = ((this.speedHistory.length - 1) / (GRAPH_POINTS - 1)) * 100;
-    return `0,40 ${this.linePoints} ${lastX},40`;
+  // קו חלק: עקומת בזייה דרך הנקודות (Catmull-Rom)
+  get linePath(): string {
+    const p = this.points;
+    if (p.length < 2) return '';
+    let d = `M ${p[0].x.toFixed(2)} ${p[0].y.toFixed(2)}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i - 1] ?? p[i];
+      const p1 = p[i];
+      const p2 = p[i + 1];
+      const p3 = p[i + 2] ?? p2;
+      const c1x = p1.x + (p2.x - p0.x) / 6;
+      const c1y = p1.y + (p2.y - p0.y) / 6;
+      const c2x = p2.x - (p3.x - p1.x) / 6;
+      const c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${c1x.toFixed(2)} ${c1y.toFixed(2)}, ${c2x.toFixed(2)} ${c2y.toFixed(2)}, ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+    }
+    return d;
   }
 
-  // השהיה לכל שורה חדשה, כדי שהשורות ייכנסו אחת אחרי השנייה ולא כולן ביחד
+  get areaPath(): string {
+    const line = this.linePath;
+    if (!line) return '';
+    return `${line} L 100 40 L 0 40 Z`;
+  }
+
   delayFor(index: number): string {
     return index < 8 ? `${(7 - index) * 125}ms` : '0ms';
   }
