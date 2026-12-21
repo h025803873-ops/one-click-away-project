@@ -1,9 +1,9 @@
-/* כרטיס זכוכית בסגנון ירוק, תואם לעמוד ההצלחה */
+/* כרטיס זכוכית. הצבע נקבע ממשתני --acc שהעמוד מגדיר (ירוק בהצלחה, אדום בכישלון) */
 .name-form {
   padding: 22px 24px;
-  border: 1px solid rgba(54, 242, 154, 0.18);
+  border: 1px solid var(--acc-border, rgba(54, 242, 154, 0.18));
   border-radius: 18px;
-  background: rgba(10, 24, 18, 0.55);
+  background: var(--acc-card, rgba(10, 24, 18, 0.55));
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   color: #eafff3;
@@ -25,17 +25,17 @@ input {
   padding: 12px 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
-  background: rgba(5, 16, 12, 0.6);
+  background: rgba(5, 12, 10, 0.55);
   color: #eafff3;
   font: inherit;
   font-size: 1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 
-  &::placeholder { color: #5f7a6d; }
+  &::placeholder { color: #6b7a72; }
   &:focus {
     outline: none;
-    border-color: #36f29a;
-    box-shadow: 0 0 0 3px rgba(54, 242, 154, 0.2);
+    border-color: var(--acc, #36f29a);
+    box-shadow: 0 0 0 3px var(--acc-soft, rgba(54, 242, 154, 0.2));
   }
 }
 
@@ -48,15 +48,15 @@ button {
   padding: 12px 28px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, #1f9d63, #36f29a);
-  color: #052015;
+  background: var(--acc-grad, linear-gradient(135deg, #1f9d63, #36f29a));
+  color: var(--acc-ink, #052015);
   font: inherit;
   font-size: 1rem;
   font-weight: 800;
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
 
-  &:hover { filter: brightness(1.08); box-shadow: 0 0 20px rgba(54, 242, 154, 0.45); }
+  &:hover { filter: brightness(1.08); box-shadow: 0 0 20px var(--acc-soft, rgba(54, 242, 154, 0.45)); }
   &:active { transform: scale(0.97); }
   &:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 }
@@ -66,7 +66,7 @@ button {
 .saved {
   margin: 0;
   padding: 4px 0;
-  color: #36f29a;
+  color: var(--acc, #36f29a);
   font-size: 1.05rem;
   font-weight: 700;
   text-align: center;

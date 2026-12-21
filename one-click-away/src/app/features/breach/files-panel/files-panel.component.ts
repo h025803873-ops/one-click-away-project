@@ -39,13 +39,17 @@ export class FilesPanelComponent implements OnChanges, OnInit, OnDestroy {
     if (this.timerId !== null) clearInterval(this.timerId);
   }
 
-  // מהירות הבאה: צעד קטן ואקראי סביב הבסיס (random walk) – עקומה חלקה וטבעית
+  // מהירות הבאה: גלים איטיים (בסיס נודד) + רעש עדין + נפילות/קפיצות מדי פעם
+  // נותן קו חלק אבל עם אופי אמיתי – גבעות ועמקים בגדלים שונים, שממלאים את הגובה
   private nextSpeed(): number {
     if (this.itemsRemaining <= 0) return 0; // נגמרה המחיקה – המהירות יורדת לאפס
-    this.base += (Math.random() - 0.5) * 3_000_000;
-    this.base = Math.min(42_000_000, Math.max(28_000_000, this.base));
-    const noise = (Math.random() - 0.5) * 6_000_000;
-    return Math.min(48_000_000, Math.max(22_000_000, this.base + noise));
+    this.base += (Math.random() - 0.5) * 4_500_000; // נדידה רחבה – יוצרת את הגבעות והעמקים
+    this.base = Math.min(36_000_000, Math.max(16_000_000, this.base));
+    let v = this.base + (Math.random() - 0.5) * 5_000_000; // רעש קטן סביב הבסיס
+    const r = Math.random(); // מדי פעם נפילה או קפיצה בולטת (נשארת חלקה בזכות הבזייה)
+    if (r < 0.08) v *= 0.5;
+    else if (r > 0.93) v *= 1.3;
+    return Math.min(47_000_000, Math.max(7_000_000, v));
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -63,8 +67,9 @@ export class FilesPanelComponent implements OnChanges, OnInit, OnDestroy {
     return this.files.length ? this.deletedCount / this.files.length : 0;
   }
 
+  // 14 הקבצים האחרונים שנמחקו – הישן למעלה, החדש למטה (כמו יומן קונסול אמיתי)
   get recentDeleted(): FakeFile[] {
-    return this.files.slice(0, this.deletedCount).slice(-14).reverse();
+    return this.files.slice(0, this.deletedCount).slice(-14);
   }
 
   get deletingNow(): FakeFile | null {
@@ -125,9 +130,5 @@ export class FilesPanelComponent implements OnChanges, OnInit, OnDestroy {
     const line = this.linePath;
     if (!line) return '';
     return `${line} L 100 40 L 0 40 Z`;
-  }
-
-  delayFor(index: number): string {
-    return index < 8 ? `${(7 - index) * 125}ms` : '0ms';
   }
 }

@@ -1,9 +1,9 @@
-/* כרטיס זכוכית בסגנון ירוק, תואם לעמוד ההצלחה */
+/* כרטיס זכוכית. הצבע נקבע ממשתני --acc שהעמוד מגדיר (ירוק בהצלחה, אדום בכישלון) */
 .leaderboard {
   padding: 22px 24px;
-  border: 1px solid rgba(54, 242, 154, 0.18);
+  border: 1px solid var(--acc-border, rgba(54, 242, 154, 0.18));
   border-radius: 18px;
-  background: rgba(10, 24, 18, 0.55);
+  background: var(--acc-card, rgba(10, 24, 18, 0.55));
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
   color: #eafff3;
@@ -24,36 +24,41 @@
   padding: 8px 13px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 999px;
-  background: rgba(5, 16, 12, 0.6);
+  background: rgba(5, 12, 10, 0.55);
   color: #eafff3;
   font: inherit;
   font-size: 0.9rem;
 
-  &::placeholder { color: #5f7a6d; }
-  &:focus { outline: none; border-color: #36f29a; box-shadow: 0 0 0 3px rgba(54, 242, 154, 0.18); }
+  &::placeholder { color: #6b7a72; }
+  &:focus {
+    outline: none;
+    border-color: var(--acc, #36f29a);
+    box-shadow: 0 0 0 3px var(--acc-soft, rgba(54, 242, 154, 0.18));
+  }
 }
 
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 
 th {
   padding: 9px 6px;
-  border-bottom: 1px solid rgba(54, 242, 154, 0.2);
+  border-bottom: 1px solid var(--acc-border, rgba(54, 242, 154, 0.2));
   font-weight: 600;
   text-align: right;
-  color: #8fbfa8;
+  color: #a7bdb2;
 }
 
 td { padding: 11px 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 
 tbody tr { transition: background 0.15s; }
-tbody tr:hover td { background: rgba(54, 242, 154, 0.05); }
+tbody tr:hover td { background: var(--acc-soft, rgba(54, 242, 154, 0.05)); }
 
 .mono { direction: ltr; text-align: right; font-family: var(--font-mono); }
 
+/* ✓/✕ תמיד ירוק/אדום – סימון תוצאה, לא תלוי בנושא */
 .win { color: #36f29a; font-weight: 700; }
 .loss { color: #ff5a6a; font-weight: 700; }
 
-.me td { background: rgba(54, 242, 154, 0.14); font-weight: 700; }
-.me td:first-child { box-shadow: inset 3px 0 0 #36f29a; }
+.me td { background: var(--acc-me, rgba(54, 242, 154, 0.14)); font-weight: 700; }
+.me td:first-child { box-shadow: inset 3px 0 0 var(--acc, #36f29a); }
 
-.empty { text-align: center; color: #8fbfa8; padding: 18px 0; }
+.empty { text-align: center; color: #a7bdb2; padding: 18px 0; }

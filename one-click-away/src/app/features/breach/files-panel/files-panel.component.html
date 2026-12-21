@@ -1,5 +1,4 @@
 <section class="win">
-  <!-- פס כותרת כמו של חלון מחיקה במחשב -->
   <header class="titlebar">
     <span class="t-icon">🗑</span>
     <span class="t-title">מוחק {{ files.length | number }} פריטים</span>
@@ -10,7 +9,6 @@
     <p class="from">מוחק {{ files.length | number }} פריטים מתוך <b dir="ltr">C:\Users\student_04</b></p>
     <p class="pct">{{ percent | percent }} הושלמו</p>
 
-    <!-- גרף מהירות המחיקה -->
     <div class="graph">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">
         <path class="area" [attr.d]="areaPath" />
@@ -35,8 +33,8 @@
   </div>
 
   <div class="feed" dir="ltr">
-    @for (file of recentDeleted; track file.id; let i = $index) {
-    <app-file-row [file]="file" [style.--delay]="delayFor(i)" />
+    @for (file of recentDeleted; track file.id) {
+      <app-file-row [file]="file" />
     }
   </div>
 </section>

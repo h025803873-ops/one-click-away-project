@@ -1,10 +1,7 @@
-<section class="cmd" dir="ltr" (mouseenter)="pause()" (mouseleave)="resume()">
+<section class="cmd" dir="ltr">
   <header class="titlebar">
     <span class="icon">C:\</span>
     <span class="title">Administrator: C:\Windows\system32\cmd.exe</span>
-    @if (paused()) {
-      <span class="paused">[paused]</span>
-    }
     <span class="controls">
       <span>&#8212;</span>
       <span>&#9633;</span>
@@ -19,7 +16,7 @@
       <div class="line">&nbsp;</div>
       <div class="line">C:\Users\student_04&gt; ransom_core.exe --silent</div>
 
-      @for (line of visibleLines; track line.id) {
+      @for (line of lines; track line.id) {
         <div
           class="line typed"
           [class.warn]="line.kind === 'warn'"

@@ -1,14 +1,13 @@
 :host {
   display: block;
   overflow: hidden;
-  /* כל שורה "נפתחת" מגובה 0 – כך השורות נכנסות ברצף, אחת אחרי השנייה */
-  animation: row-in 0.25s ease-out both;
-  animation-delay: var(--delay, 0ms);
+  /* שורה חדשה נכנסת חלק מלמטה ודוחפת את הישנות למעלה – כמו יומן קונסול */
+  animation: row-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
 @keyframes row-in {
-  from { max-height: 0; opacity: 0; }
-  to { max-height: 30px; opacity: 1; }
+  from { max-height: 0; opacity: 0; transform: translateY(8px); }
+  to { max-height: 30px; opacity: 1; transform: translateY(0); }
 }
 
 .row {

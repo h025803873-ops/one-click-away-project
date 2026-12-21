@@ -160,6 +160,10 @@
   overflow: hidden;
   padding: 4px 0;
   background: #0c0c0c;
-  mask-image: linear-gradient(to bottom, #000 65%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, #000 65%, transparent);
+  /* השורות נצמדות לתחתית – החדשות למטה, הישנות נגללות למעלה ונעלמות בהדרגה */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  mask-image: linear-gradient(to bottom, transparent, #000 28%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%);
 }
