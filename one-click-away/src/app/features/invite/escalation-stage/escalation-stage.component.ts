@@ -6,8 +6,9 @@ import { PasswordsPanelComponent } from '../passwords-panel/passwords-panel.comp
 import { EncryptPanelComponent } from '../encrypt-panel/encrypt-panel.component';
 import { SoundService } from '../../../core/services/sound.service';
 
-const DURATION_MS = 8000; // משך שלב ההסלמה
-const TICK_MS = 100; // כל כמה זמן מתעדכן המסך
+const CLIMB_MS = 4500; // זמן הטיפוס מ-0% ל-100% (מהיר)
+const HOLD_MS = 1800; // כמה זמן נשארים על "המתקפה החלה" לפני המעבר
+const TICK_MS = 50;
 
 @Component({
   selector: 'app-escalation-stage',
@@ -20,26 +21,23 @@ export class EscalationStageComponent implements OnInit, OnDestroy {
   @Output() done = new EventEmitter<void>();
   private sound = inject(SoundService);
 
-  // שלבי הפתיחה: שגיאת מערכת → גליץ' "המתקפה החלה" → הפאנלים
-  readonly phase = signal<'error' | 'glitch' | 'panels'>('error');
-  private phaseTimers: ReturnType<typeof setTimeout>[] = [];
+  // אחוז ההשתלטות: מניע את כל המסך
+  readonly pct = signal(0);
+  readonly pctShown = computed(() => Math.round(this.pct()));
 
-  // כמה זמן עבר מתחילת ההסלמה. כל השאר מחושב ממנו.
-  readonly elapsedMs = signal(0);
+  // הפאנלים נכנסים ב-50%, והכותרת מתחלפת ל"המתקפה החלה" ב-100%
+  readonly showPanels = computed(() => this.pct() >= 50);
+  readonly attackStarted = computed(() => this.pct() >= 100);
 
-  readonly progress = computed(() =>
-    Math.min(100, Math.round((this.elapsedMs() / DURATION_MS) * 100))
-  );
-
-  // (א) סיסמאות: מ-1.5 שניות, סיסמה אחת נחשפת בכל שנייה
+  // סיסמאות נחשפות בין 50% ל-100%
   readonly credentials = computed<LeakedCredential[]>(() => {
-    const exposedCount = Math.floor((this.elapsedMs() - 1500) / 1000);
+    const exposedCount = Math.floor((this.pct() - 50) / 7);
     return MOCK_CREDENTIALS.map((c, i) => ({ ...c, exposed: i < exposedCount }));
   });
 
-  // (ב) קבצים: מחצי שנייה, קובץ אחד מוצפן בכל 1.1 שניות
+  // קבצים מוצפנים בין 50% ל-100%
   readonly files = computed<FakeFile[]>(() => {
-    const encryptedCount = Math.floor((this.elapsedMs() - 500) / 1100);
+    const encryptedCount = Math.floor((this.pct() - 50) / 7);
     return MOCK_FILES.slice(0, 6).map((f, i): FakeFile => ({
       ...f,
       status: i < encryptedCount ? 'encrypted' : 'ok',
@@ -52,42 +50,40 @@ export class EscalationStageComponent implements OnInit, OnDestroy {
   });
 
   private intervalId: ReturnType<typeof setInterval> | null = null;
+  private doneTimer?: ReturnType<typeof setTimeout>;
+  private crossed50 = false;
+  private reached100 = false;
 
   ngOnInit(): void {
-    // שלב 1: מסך השגיאה מוצג. אחרי 3 שניות עוברים לגליץ'
-    this.phaseTimers.push(
-      setTimeout(() => {
-        this.phase.set('glitch');
-        this.sound.play('glitch');
-      }, 3000),
-    );
-    // שלב 2: אחרי עוד 2 שניות עוברים לפאנלים, ורק אז מתחיל המונה
-    this.phaseTimers.push(
-      setTimeout(() => {
-        this.phase.set('panels');
-        this.startPanels();
-      }, 5000),
-    );
-  }
-
-  private startPanels(): void {
     this.sound.play('alarm');
     this.sound.music('tension', 0.8);
+
+    const step = 100 / (CLIMB_MS / TICK_MS);
     this.intervalId = setInterval(() => {
-      this.elapsedMs.update((ms) => ms + TICK_MS);
-      if (this.elapsedMs() >= DURATION_MS) {
-        this.stop();
-        this.done.emit();
+      this.pct.update((p) => Math.min(100, p + step));
+
+      // ב-50% הפאנלים מופיעים — צליל גליץ' קצר
+      if (!this.crossed50 && this.pct() >= 50) {
+        this.crossed50 = true;
+        this.sound.play('glitch');
+      }
+
+      // ב-100% עוצרים את הטיפוס, מחליפים ל"המתקפה החלה", וממתינים רגע
+      if (!this.reached100 && this.pct() >= 100) {
+        this.reached100 = true;
+        this.stopInterval();
+        this.sound.play('glitch');
+        this.doneTimer = setTimeout(() => this.done.emit(), HOLD_MS);
       }
     }, TICK_MS);
   }
 
   ngOnDestroy(): void {
-    this.phaseTimers.forEach(clearTimeout);
-    this.stop();
+    this.stopInterval();
+    clearTimeout(this.doneTimer);
   }
 
-  private stop(): void {
+  private stopInterval(): void {
     if (this.intervalId !== null) {
       clearInterval(this.intervalId);
       this.intervalId = null;
