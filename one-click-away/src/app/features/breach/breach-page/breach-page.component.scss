@@ -59,6 +59,7 @@
   padding: 14px 24px 18px;
   display: grid;
   grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   gap: 28px;
 }
 
