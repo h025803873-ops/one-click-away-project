@@ -1,6 +1,8 @@
-<div class="escalation" [class.with-panels]="showPanels()" [class.attack]="attackStarted()">
-  <div class="shake-wrap">
-    <header class="top">
+<div class="escalation">
+  <div class="shake-wrap" [class.with-panels]="showPanels()" [class.attack]="attackStarted()">
+
+    <!-- צד ימין: המערכת / המתקפה החלה (מתחלף באותו מקום) -->
+    <section class="status">
       @if (!attackStarted()) {
         <div class="sys-face">:(</div>
         <h1 class="title">המערכת נתקלה בבעיה וצריכה להיסגר</h1>
@@ -15,8 +17,9 @@
           <div class="bar-fill" [style.width.%]="pctShown()"></div>
         </div>
       </div>
-    </header>
+    </section>
 
+    <!-- צד שמאל: הצפנת סיסמאות וקבצים -->
     @if (showPanels()) {
       <div class="panels">
         <app-passwords-panel [credentials]="credentials()" />
