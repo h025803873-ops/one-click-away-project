@@ -1,44 +1,98 @@
 .dashboard {
+  position: relative;
   min-height: 100vh;
-  background: #0f1420;
   direction: rtl;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  padding: 24px;
+  font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+  padding: 28px 24px 48px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(255, 59, 78, 0.1), transparent 55%),
+    #07070b;
+}
+
+.dashboard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 59, 78, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 59, 78, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(#000, transparent 85%);
+  -webkit-mask-image: linear-gradient(#000, transparent 85%);
+  pointer-events: none;
 }
 
 .topbar {
-  max-width: 820px;
-  margin: 0 auto 24px;
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
+  margin: 0 auto 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  background: rgba(18, 8, 10, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 59, 78, 0.22);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
 }
 
 .title {
   margin: 0;
-  color: #e8eaed;
+  color: #fff;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.title::before {
+  content: '';
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff3b4e;
+  box-shadow: 0 0 12px #ff3b4e;
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
 }
 
 .logout {
-  padding: 9px 16px;
-  border: 1px solid #2a3344;
-  border-radius: 8px;
-  background: transparent;
-  color: #c7ced8;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 59, 78, 0.4);
+  border-radius: 10px;
+  background: rgba(255, 59, 78, 0.08);
+  color: #ff9aa6;
+  font: inherit;
   font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
 }
 
 .logout:hover {
-  background: #1b2130;
+  background: rgba(255, 59, 78, 0.18);
+  box-shadow: 0 0 16px rgba(255, 59, 78, 0.3);
 }
 
 .content {
-  max-width: 820px;
+  position: relative;
+  z-index: 1;
+  max-width: 860px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .title::before { animation: none; }
 }

@@ -1,91 +1,147 @@
 .login {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0f1420;
-  direction: rtl;
   padding: 24px;
+  direction: rtl;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 59, 78, 0.12), transparent 60%),
+    #07070b;
+}
+
+/* רשת רקע עדינה כמו בלוח בקרה */
+.login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 59, 78, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 59, 78, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, #000 40%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, #000 40%, transparent 80%);
+  pointer-events: none;
 }
 
 .card {
+  position: relative;
   width: 100%;
-  max-width: 360px;
-  background: #1b2130;
-  border: 1px solid #2a3344;
-  border-radius: 14px;
-  padding: 32px 28px;
+  max-width: 380px;
+  background: rgba(18, 8, 10, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 59, 78, 0.28);
+  border-radius: 18px;
+  padding: 40px 30px 32px;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  font-family: 'Segoe UI', Arial, sans-serif;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  font-family: 'Heebo', 'Segoe UI', Arial, sans-serif;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(255, 59, 78, 0.12);
+}
+
+/* פס אקצנט אדום זוהר בראש הכרטיס */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, #ff3b4e, transparent);
+  box-shadow: 0 0 16px rgba(255, 59, 78, 0.7);
 }
 
 .title {
   margin: 0;
-  color: #e8eaed;
-  font-size: 22px;
-  font-weight: 700;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
   text-align: center;
+  letter-spacing: -0.3px;
+}
+/* סמל מנעול מעל הכותרת */
+.title::before {
+  content: '🔒';
+  display: block;
+  font-size: 40px;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 0 16px rgba(255, 59, 78, 0.6));
 }
 
 .subtitle {
-  margin: 0 0 8px;
-  color: #9aa4b2;
-  font-size: 14px;
+  margin: 0 0 10px;
+  color: #ff9aa6;
+  font-size: 12px;
   text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .label {
-  color: #c7ced8;
-  font-size: 14px;
+  color: #d9c2c5;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .field input {
-  padding: 11px 12px;
-  border-radius: 8px;
-  border: 1px solid #2a3344;
-  background: #0f1420;
-  color: #e8eaed;
+  padding: 13px 14px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(5, 5, 8, 0.7);
+  color: #fff;
   font-size: 15px;
+  font-family: 'JetBrains Mono', monospace;
   outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+.field input::placeholder { color: #6b5a5d; }
+
 .field input:focus {
-  border-color: #4c7dff;
+  border-color: #ff3b4e;
+  box-shadow: 0 0 0 3px rgba(255, 59, 78, 0.2);
 }
 
 .hint {
   margin: 0;
-  color: #f0b429;
+  color: #ffc24b;
   font-size: 13px;
 }
 
 .error {
   margin: 0;
-  color: #ff6b6b;
+  color: #ff6b7a;
   font-size: 13px;
+  font-weight: 600;
 }
 
 .btn {
-  margin-top: 6px;
-  padding: 12px;
+  margin-top: 8px;
+  padding: 13px;
   border: none;
-  border-radius: 8px;
-  background: #4c7dff;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #b3283a, #ff3b4e);
   color: #fff;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: 1px;
   cursor: pointer;
+  transition: filter 0.2s, box-shadow 0.2s, transform 0.12s;
 }
 
 .btn:hover {
-  background: #3b6ae0;
+  filter: brightness(1.1);
+  box-shadow: 0 0 24px rgba(255, 59, 78, 0.5);
 }
+.btn:active { transform: scale(0.98); }
