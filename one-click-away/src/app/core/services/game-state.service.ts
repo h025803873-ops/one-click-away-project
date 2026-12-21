@@ -18,11 +18,11 @@ export const MOCK_FILES: FakeFile[] = [
   { id: 'f8', path: 'גיבויים/גיבוי_טלפון.bak', type: 'backup', sizeBytes: 54000000, status: 'ok' },
 ];
 export const MOCK_CREDENTIALS: LeakedCredential[] = [
-  { service: 'דואר אלקטרוני', domain: 'mail.lorem.net', fakePassword: 'Lorem#2026', exposed: false },
-  { service: 'אחסון בענן', domain: 'cloud.ipsum.io', fakePassword: 'Kv93!lmq', exposed: false },
-  { service: 'פורטל הלימודים', domain: 'portal.dolor.ac', fakePassword: 'student_04!', exposed: false },
-  { service: 'רשת חברתית', domain: 'social.amet.com', fakePassword: 'Pa$$w0rd77', exposed: false },
-  { service: 'חנות מקוונת', domain: 'shop.sit.store', fakePassword: 'qwerty2025', exposed: false },
+    { service: 'דואר אלקטרוני', domain: 'mail.webmail.co.il', fakePassword: 'Aa123456', exposed: false },
+  { service: 'אחסון בענן', domain: 'drive.cloudbox.io', fakePassword: 'Kv93!lmq', exposed: false },
+  { service: 'פורטל הלימודים', domain: 'portal.campus.ac.il', fakePassword: 'student_04!', exposed: false },
+  { service: 'רשת חברתית', domain: 'social.connecto.net', fakePassword: 'Pa$$w0rd77', exposed: false },
+  { service: 'חנות מקוונת', domain: 'shop.shopzone.co.il', fakePassword: 'qwerty2025', exposed: false },
 ];
 // קבצים מדומים רבים למסך המחיקה – נוצרים לפי משך המשחק
 const FOLDERS = ['מסמכים', 'תמונות', 'לימודים', 'פרויקטים', 'הורדות', 'גיבויים', 'שולחן_עבודה'];
