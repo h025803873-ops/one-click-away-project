@@ -1,18 +1,42 @@
-<div class="escalation">
-  <header class="top">
-    <div class="warning-icon">⚠</div>
-    <h1 class="title">המתקפה החלה</h1>
-
-    <div class="overall">
-      <span class="overall-label">משתלט על המערכת… {{ progress() }}%</span>
-      <div class="bar">
-        <div class="bar-fill" [style.width.%]="progress()"></div>
-      </div>
-    </div>
-  </header>
-
-  <div class="panels">
-    <app-passwords-panel [credentials]="credentials()" />
-    <app-encrypt-panel [files]="files()" [percent]="encryptedPercent()" />
+@if (phase() === 'error') {
+  <div class="intro intro-error">
+    <div class="err-face">:(</div>
+    <h1 class="err-title">המערכת נתקלה בבעיה וצריכה להיסגר</h1>
+    <p class="err-text">זוהתה פעילות זדונית. הקבצים שלך מוצפנים ברקע. אין צורך לעשות דבר — התהליך יסתיים אוטומטית.</p>
+    <div class="err-code">STOP CODE: 0xC0FFEE_RANSOM
+locked: מסמכים/עבודה_סמינריונית.pdf
+locked: מסמכים/מערכת_שעות.xlsx
+leaked: 6 credentials → social.amet.com</div>
+    <div class="err-pct">משתלט על המערכת... 90%</div>
   </div>
-</div>
+}
+
+@if (phase() === 'glitch') {
+  <div class="intro intro-glitch">
+    <div class="gl-scan"></div>
+    <div class="gl-title" data-text="המתקפה החלה">המתקפה החלה</div>
+    <div class="gl-sub">S Y S T E M _ C O R R U P T E D</div>
+    <div class="gl-bars"><span></span><span></span><span></span></div>
+  </div>
+}
+
+@if (phase() === 'panels') {
+  <div class="escalation">
+    <header class="top">
+      <div class="warning-icon">⚠</div>
+      <h1 class="title">המתקפה החלה</h1>
+
+      <div class="overall">
+        <span class="overall-label">משתלט על המערכת… {{ progress() }}%</span>
+        <div class="bar">
+          <div class="bar-fill" [style.width.%]="progress()"></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="panels">
+      <app-passwords-panel [credentials]="credentials()" />
+      <app-encrypt-panel [files]="files()" [percent]="encryptedPercent()" />
+    </div>
+  </div>
+}

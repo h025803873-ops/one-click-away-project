@@ -20,6 +20,10 @@ export class EscalationStageComponent implements OnInit, OnDestroy {
   @Output() done = new EventEmitter<void>();
   private sound = inject(SoundService);
 
+  // שלבי הפתיחה: שגיאת מערכת → גליץ' "המתקפה החלה" → הפאנלים
+  readonly phase = signal<'error' | 'glitch' | 'panels'>('error');
+  private phaseTimers: ReturnType<typeof setTimeout>[] = [];
+
   // כמה זמן עבר מתחילת ההסלמה. כל השאר מחושב ממנו.
   readonly elapsedMs = signal(0);
 
@@ -50,6 +54,23 @@ export class EscalationStageComponent implements OnInit, OnDestroy {
   private intervalId: ReturnType<typeof setInterval> | null = null;
 
   ngOnInit(): void {
+    // שלב 1: מסך השגיאה מוצג. אחרי 3 שניות עוברים לגליץ'
+    this.phaseTimers.push(
+      setTimeout(() => {
+        this.phase.set('glitch');
+        this.sound.play('glitch');
+      }, 3000),
+    );
+    // שלב 2: אחרי עוד 2 שניות עוברים לפאנלים, ורק אז מתחיל המונה
+    this.phaseTimers.push(
+      setTimeout(() => {
+        this.phase.set('panels');
+        this.startPanels();
+      }, 5000),
+    );
+  }
+
+  private startPanels(): void {
     this.sound.play('alarm');
     this.sound.music('tension', 0.8);
     this.intervalId = setInterval(() => {
@@ -62,6 +83,7 @@ export class EscalationStageComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.phaseTimers.forEach(clearTimeout);
     this.stop();
   }
 
