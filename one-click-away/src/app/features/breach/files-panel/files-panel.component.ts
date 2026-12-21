@@ -69,7 +69,7 @@ export class FilesPanelComponent implements OnChanges, OnInit, OnDestroy {
 
   // 14 הקבצים האחרונים שנמחקו – הישן למעלה, החדש למטה (כמו יומן קונסול אמיתי)
   get recentDeleted(): FakeFile[] {
-    return this.files.slice(0, this.deletedCount).slice(-14);
+    return this.files.slice(0, this.deletedCount).slice(-50);
   }
 
   get deletingNow(): FakeFile | null {
