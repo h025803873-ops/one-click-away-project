@@ -1,13 +1,18 @@
-<div class="summary" [class.done]="showRest()">
+<div class="summary" [class.done]="showRest()" [class.success-bg]="game.result().success">
+
+  <!-- רקע אורורה ירוק על כל המסך (בהצלחה) -->
+  @if (game.result().success) {
+    <div class="aurora-bg">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  }
 
   <!-- צד ימין: השחזור (בהצלחה) / התוצאה (בכישלון) -->
   <div class="main-col">
     @if (game.result().success) {
       <div class="restore">
-        <div class="blob b1"></div>
-        <div class="blob b2"></div>
-        <div class="blob b3"></div>
-
         <div class="scene">
           <div class="ring-wrap">
             <div class="glowring"></div>
@@ -71,7 +76,39 @@
         </div>
       </div>
     } @else {
-      <app-result-card [result]="game.result()" />
+      <div class="breached">
+        <div class="blob rb1"></div>
+        <div class="blob rb2"></div>
+
+        <div class="scene">
+          <div class="ring-wrap">
+            <div class="glowring red"></div>
+            <div class="ring red">
+              <div class="inner"><div class="lock">🔒</div></div>
+            </div>
+          </div>
+
+          <h1 class="htitle">המערכת נפרצה</h1>
+          <p class="hsub red">הזמן נגמר · הקבצים הוצפנו והסיסמאות נחשפו</p>
+
+          <div class="chips">
+            @for (f of files; track f) {
+              <span class="chip lost"><span class="dot"></span><span>🔒 אבד</span><span class="nm">{{ f }}</span></span>
+            }
+          </div>
+          <div class="chips">
+            @for (a of accounts; track a) {
+              <span class="chip lost"><span class="dot"></span><span>⚠ נחשף</span><span class="nm">{{ a }}</span></span>
+            }
+          </div>
+
+          <div class="stats">
+            <div class="stat"><span class="v red">{{ game.result().solveSeconds | countdown }}</span><span class="l">זמן</span></div>
+            <div class="stat"><span class="v red">{{ game.result().filesLostPercent | percent }}</span><span class="l">קבצים שאבדו</span></div>
+            <div class="stat"><span class="v red">{{ game.result().wrongAttempts }}</span><span class="l">ניסיונות שגויים</span></div>
+          </div>
+        </div>
+      </div>
     }
   </div>
 
@@ -82,24 +119,5 @@
       <app-leaderboard [scores]="scores()" [highlightId]="savedScoreId()" />
       <button class="again" type="button" (click)="playAgain()">נסו שוב</button>
     </aside>
-
-    <section class="lessons">
-      <h2>מה היו סימני האזהרה?</h2>
-      <ul>
-        <li>
-          <strong>לחץ זמן מלאכותי.</strong>
-          "חובה לעיין עוד היום" נועד לגרום ללחוץ בלי לחשוב.
-        </li>
-        <li>
-          <strong>קובץ מצורף שלא ביקשת.</strong>
-          לפני שפותחים, כדאי לוודא עם השולחת בדרך אחרת.
-        </li>
-        <li>
-          <strong>קישור שהגיע בצ'אט.</strong>
-          הודעה רשמית לא מגיעה בדרך כלל דרך קישור שנשלח בהודעה פרטית.
-        </li>
-      </ul>
-      <p class="disclaimer">זו הייתה סימולציה. שום דבר אמיתי לא נפגע.</p>
-    </section>
   }
 </div>

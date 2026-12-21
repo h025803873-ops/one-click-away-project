@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { Score } from '../../../core/models/score.model';
 import { GameStateService, MOCK_CREDENTIALS, MOCK_FILES } from '../../../core/services/game-state.service';
 import { ScoresService } from '../../../core/services/scores.service';
-import { ResultCardComponent } from '../result-card/result-card.component';
 import { NameFormComponent } from '../name-form/name-form.component';
 import { LeaderboardComponent } from '../leaderboard/leaderboard.component';
 import { FullscreenService } from '../../../core/services/fullscreen.service';
@@ -17,7 +16,7 @@ const TICK_MS = 40;
 
 @Component({
   selector: 'app-summary-page',
-  imports: [ResultCardComponent, NameFormComponent, LeaderboardComponent, PercentPipe, CountdownPipe],
+  imports: [NameFormComponent, LeaderboardComponent, PercentPipe, CountdownPipe],
   templateUrl: './summary-page.component.html',
   styleUrl: './summary-page.component.scss',
 })
@@ -31,7 +30,7 @@ export class SummaryPageComponent implements OnInit, OnDestroy {
   scores = signal<Score[]>([]);
   savedScoreId = signal<string | null>(null);
 
-  // בהצלחה: חושפים את טופס השם, לוח השיאים והלקחים רק אחרי שהשחזור מסתיים
+  // בהצלחה: חושפים את העמודה השמאלית רק אחרי שהשחזור מסתיים
   showRest = signal(false);
 
   // ===== אנימציית השחזור (צד ימין) =====
