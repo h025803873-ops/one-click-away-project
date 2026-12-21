@@ -160,9 +160,9 @@
   overflow: hidden;
   padding: 4px 0;
   background: #0c0c0c;
-  /* השורות נצמדות לתחתית – החדשות למטה, הישנות נגללות למעלה ונעלמות בהדרגה */
   display: flex;
   flex-direction: column;
+  justify-content: flex-end; /* השורות נצמדות לתחתית; החדשות למטה, הישנות נחתכות למעלה */
   mask-image: linear-gradient(to bottom, transparent, #000 28%);
   -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%);
 }

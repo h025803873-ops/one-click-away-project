@@ -1,6 +1,7 @@
 :host {
   display: block;
   overflow: hidden;
+  flex: none; /* לא מתכווץ – כל שורה שומרת על גובהה והטקסט תמיד קריא */
   /* שורה חדשה נכנסת חלק מלמטה ודוחפת את הישנות למעלה – כמו יומן קונסול */
   animation: row-in 0.3s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
