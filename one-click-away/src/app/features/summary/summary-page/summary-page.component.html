@@ -1,27 +1,105 @@
-<div class="summary">
-  <app-result-card [result]="game.result()" />
+<div class="summary" [class.done]="showRest()">
 
-    <app-name-form [saved]="savedScoreId() !== null" (nameSaved)="onNameSaved($event)" />
-  <app-leaderboard [scores]="scores()" [highlightId]="savedScoreId()" />
-  
-  <section class="lessons">
-    <h2>מה היו סימני האזהרה?</h2>
-    <ul>
-      <li>
-        <strong>לחץ זמן מלאכותי.</strong>
-        "חובה לעיין עוד היום" נועד לגרום ללחוץ בלי לחשוב.
-      </li>
-      <li>
-        <strong>קובץ מצורף שלא ביקשת.</strong>
-        לפני שפותחים, כדאי לוודא עם השולחת בדרך אחרת.
-      </li>
-      <li>
-        <strong>קישור שהגיע בצ'אט.</strong>
-        הודעה רשמית לא מגיעה בדרך כלל דרך קישור שנשלח בהודעה פרטית.
-      </li>
-    </ul>
-    <p class="disclaimer">זו הייתה סימולציה. שום דבר אמיתי לא נפגע.</p>
-  </section>
+  <!-- צד ימין: השחזור (בהצלחה) / התוצאה (בכישלון) -->
+  <div class="main-col">
+    @if (game.result().success) {
+      <div class="restore">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="blob b3"></div>
 
-  <button class="again" type="button" (click)="playAgain()">נסו שוב</button>
+        <div class="scene">
+          <div class="ring-wrap">
+            <div class="glowring"></div>
+            <div class="ring" [style.--p]="pctShown() + '%'">
+              <div class="inner">
+                @if (complete()) {
+                  <div class="ck">✓</div>
+                } @else {
+                  <div class="pct">{{ pctShown() }}%</div>
+                  <div class="cap">משחזר</div>
+                }
+              </div>
+            </div>
+          </div>
+
+          @if (complete()) {
+            <h1 class="htitle">המערכת שוחזרה</h1>
+            <p class="hsub">כל הקבצים חזרו והסיסמאות מאובטחות</p>
+          } @else {
+            <h1 class="htitle">משחזר את המערכת</h1>
+            <p class="hsub">מבטל את ההצפנה ומחזיר את הקבצים…</p>
+          }
+
+          @if (!complete()) {
+            <div class="chips">
+              @for (f of files; track f; let i = $index) {
+                <span class="chip" [class.on]="i < filesRestored()">
+                  <span class="dot"></span>
+                  <span>{{ i < filesRestored() ? '✓ שוחזר' : '… משחזר' }}</span>
+                  <span class="nm">{{ f }}</span>
+                </span>
+              }
+            </div>
+            <div class="chips">
+              @for (a of accounts; track a; let i = $index) {
+                <span class="chip" [class.on]="i < accountsSecured()">
+                  <span class="dot"></span>
+                  <span>{{ i < accountsSecured() ? '🔒 מאובטח' : '… מאבטח' }}</span>
+                  <span class="nm">{{ a }}</span>
+                </span>
+              }
+            </div>
+          }
+
+          @if (complete()) {
+            <div class="stats">
+              <div class="stat">
+                <span class="v">{{ game.result().solveSeconds | countdown }}</span>
+                <span class="l">זמן</span>
+              </div>
+              <div class="stat">
+                <span class="v">{{ game.result().filesLostPercent | percent }}</span>
+                <span class="l">קבצים שאבדו</span>
+              </div>
+              <div class="stat">
+                <span class="v">{{ game.result().wrongAttempts }}</span>
+                <span class="l">ניסיונות שגויים</span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    } @else {
+      <app-result-card [result]="game.result()" />
+    }
+  </div>
+
+  <!-- צד שמאל: כינוי, לוח שיאים, שחקו שוב -->
+  @if (showRest()) {
+    <aside class="side-col">
+      <app-name-form [saved]="savedScoreId() !== null" (nameSaved)="onNameSaved($event)" />
+      <app-leaderboard [scores]="scores()" [highlightId]="savedScoreId()" />
+      <button class="again" type="button" (click)="playAgain()">נסו שוב</button>
+    </aside>
+
+    <section class="lessons">
+      <h2>מה היו סימני האזהרה?</h2>
+      <ul>
+        <li>
+          <strong>לחץ זמן מלאכותי.</strong>
+          "חובה לעיין עוד היום" נועד לגרום ללחוץ בלי לחשוב.
+        </li>
+        <li>
+          <strong>קובץ מצורף שלא ביקשת.</strong>
+          לפני שפותחים, כדאי לוודא עם השולחת בדרך אחרת.
+        </li>
+        <li>
+          <strong>קישור שהגיע בצ'אט.</strong>
+          הודעה רשמית לא מגיעה בדרך כלל דרך קישור שנשלח בהודעה פרטית.
+        </li>
+      </ul>
+      <p class="disclaimer">זו הייתה סימולציה. שום דבר אמיתי לא נפגע.</p>
+    </section>
+  }
 </div>
