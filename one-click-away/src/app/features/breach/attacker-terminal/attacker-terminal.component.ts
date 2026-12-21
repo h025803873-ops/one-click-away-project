@@ -23,16 +23,37 @@ export class AttackerTerminalComponent implements OnChanges {
       .map((part) => ({ text: part, isNumber: NUMBER_WORDS.includes(part) }));
   }
 
-  // כשמסמנים שורה חדשה, גוללים אליה אוטומטית כדי שהרמז ייראה
   ngOnChanges(changes: SimpleChanges): void {
-    const change = changes['highlightedId'];
-    if (change && change.currentValue) {
+    // שורה חדשה -> גוללים לתחתית (לשורה האחרונה)
+    if (changes['lines']) {
+      setTimeout(() => this.scrollToBottom());
+    }
+    // סומנה שורת רמז -> גוללים אליה כדי שתיראה
+    const hl = changes['highlightedId'];
+    if (hl && hl.currentValue) {
       setTimeout(() => this.scrollToHighlighted());
     }
   }
 
+  private get body(): HTMLElement | null {
+    return this.host.nativeElement.querySelector('.body');
+  }
+
+  private scrollToBottom(): void {
+    const body = this.body;
+    if (body) body.scrollTop = body.scrollHeight;
+  }
+
+  // גולל בתוך גוף הטרמינל בלבד (לא את כל העמוד), כך שאף פעם לא נשאר ריק
   scrollToHighlighted(): void {
-    const target = this.host.nativeElement.querySelector('.highlighted') ?? this.host.nativeElement;
-    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const body = this.body;
+    const target = this.host.nativeElement.querySelector('.highlighted') as HTMLElement | null;
+    if (!body || !target) {
+      this.scrollToBottom();
+      return;
+    }
+    const br = body.getBoundingClientRect();
+    const tr = target.getBoundingClientRect();
+    body.scrollTop += (tr.top - br.top) - (body.clientHeight - target.clientHeight) / 2;
   }
 }

@@ -70,12 +70,13 @@
 }
 
 /* גוף החלון – תמיד גלול לשורה האחרונה */
+/* גוף החלון – גלילה רגילה, והקוד דואג לגלול תמיד לשורה האחרונה */
 .body {
   flex: 1;
   min-height: 260px;
   overflow-y: auto;
   display: flex;
-  flex-direction: column-reverse;
+  flex-direction: column;
   padding: 10px 14px;
 }
 

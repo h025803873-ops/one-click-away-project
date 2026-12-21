@@ -92,7 +92,18 @@ function compareScores(a, b) {
   if (a.solveSeconds !== b.solveSeconds) return a.solveSeconds - b.solveSeconds;
   return a.filesLostPercent - b.filesLostPercent;
 }
-
+// כל ההזמנות שנוצרו (מוגן) – בשביל לוח הניהול
+app.get('/api/invites', requireAdmin, async (req, res) => {
+  const invites = await Invite.find().sort({ createdAt: -1 });
+  res.json(
+    invites.map((inv) => ({
+      id: inv.code,
+      recipientLabel: inv.recipientLabel,
+      durationSeconds: inv.durationSeconds,
+      createdAt: inv.createdAt,
+    })),
+  );
+});
 app.get('/api/invites/:id', async (req, res) => {
   if (INVITES[req.params.id]) return res.json(INVITES[req.params.id]);
 

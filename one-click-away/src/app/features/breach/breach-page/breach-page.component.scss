@@ -400,8 +400,9 @@
   }
 
   .files {
-    height: 420px;
-  }
+  min-width: 0;
+  min-height: 0;
+}
 
   .desktop { display: none; }
   .mobile { display: inline; }

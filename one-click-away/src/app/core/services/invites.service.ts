@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable, of, catchError, retry, timer, throwError } from 'rxjs';
-import { Invite } from '../models/invite.model';
+import { Invite, CreatedInvite } from '../models/invite.model';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
 
@@ -22,6 +22,12 @@ export class InvitesService {
         },
       }),
       catchError(() => of(null)),
+    );
+  }
+    // כל ההזמנות שנוצרו (למנהלת) – נטען מהשרת כך שלא ייעלמו ברענון
+  getAll(): Observable<CreatedInvite[]> {
+    return this.http.get<CreatedInvite[]>(`${this.api}/invites`).pipe(
+      catchError(() => of([])),
     );
   }
 
